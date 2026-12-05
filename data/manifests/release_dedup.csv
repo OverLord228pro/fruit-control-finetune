@@ -1,0 +1,151 @@
+file,subset,matched_file,matched_subset,reason,distance
+public/raw/dfv16_full/images/B_MFV_2075_JPG.rf.da2fd7f7264e291fa47099231cf432f1.jpg,train,merged/dfv16/images/dfv16_be53be2c9d60db.jpg,train,pHash,6
+public/raw/dfv16_full/images/B_MFV_2678_JPG.rf.22f9dd1016231a750687634ee3cee754.jpg,train,,,Рамка перекрывает несколько яблок или сильно обрезает плод,
+public/raw/dfv16_full/images/B_MFV_1863_JPG.rf.6dde2a44c2655173f70324294a223df0.jpg,train,,,Рамка перекрывает несколько яблок или сильно обрезает плод,
+public/raw/dfv16_full/images/B_MFV_1827_JPG.rf.c77d1e3746f4994db1421485162fd0e4.jpg,train,,,Рамка перекрывает несколько яблок или сильно обрезает плод,
+public/raw/packeat_expansion/1402.jpg,train,,,Неоднозначный объект или неполный счёт при визуальной проверке,
+public/raw/packeat_expansion/1839.jpg,train,,,Неоднозначный объект или неполный счёт при визуальной проверке,
+public/raw/packeat_expansion/369.jpg,train,,,Неоднозначный объект или неполный счёт при визуальной проверке,
+public/raw/packeat_expansion/4011.jpg,train,,,Неоднозначный объект или неполный счёт при визуальной проверке,
+public/raw/packeat_expansion/4918.jpg,train,,,Неоднозначный объект или неполный счёт при визуальной проверке,
+public/raw/packeat_expansion/5805.jpg,train,,,Неоднозначный объект или неполный счёт при визуальной проверке,
+public/raw/packeat_expansion/7049.jpg,train,,,Неоднозначный объект или неполный счёт при визуальной проверке,
+public/raw/banana_ripeness_extra/images/overripe_080.jpg,train,public/raw/banana_ripeness_extra/images/overripe_071.jpg,train,pHash,6
+public/raw/banana_ripeness_extra/images/overripe_101.jpg,train,public/raw/banana_ripeness_extra/images/overripe_100.jpg,train,pHash,2
+public/raw/banana_ripeness_extra/images/overripe_106.jpg,train,public/raw/banana_ripeness_extra/images/overripe_105.jpg,train,pHash,6
+public/raw/banana_ripeness_extra/images/overripe_124.jpg,train,public/raw/banana_ripeness_extra/images/overripe_123.jpg,train,pHash,0
+public/raw/banana_ripeness_extra/images/overripe_131.jpg,train,public/raw/banana_ripeness_extra/images/overripe_130.jpg,train,pHash,4
+public/raw/banana_ripeness_extra/images/overripe_132.jpg,train,public/raw/banana_ripeness_extra/images/overripe_130.jpg,train,pHash,4
+public/raw/banana_ripeness_extra/images/overripe_137.jpg,train,public/raw/banana_ripeness_extra/images/overripe_136.jpg,train,pHash,0
+public/raw/banana_ripeness_extra/images/overripe_141.jpg,train,public/raw/banana_ripeness_extra/images/overripe_140.jpg,train,pHash,4
+public/raw/banana_ripeness_extra/images/overripe_249.jpg,train,public/raw/banana_ripeness_extra/images/overripe_248.jpg,train,pHash,6
+public/raw/banana_ripeness_extra/images/ripe_057.jpg,train,public/raw/banana_ripeness_extra/images/ripe_053.jpg,train,pHash,6
+public/raw/banana_ripeness_extra/images/ripe_060.jpg,train,public/raw/banana_ripeness_extra/images/ripe_053.jpg,train,pHash,6
+public/raw/banana_ripeness_extra/images/ripe_102.jpg,train,public/raw/banana_ripeness_extra/images/overripe_158.jpg,train,pHash,6
+public/raw/banana_ripeness_extra/images/ripe_105.jpg,train,public/raw/banana_ripeness_extra/images/ripe_103.jpg,train,pHash,6
+public/raw/banana_ripeness_extra/images/ripe_107.jpg,train,public/raw/banana_ripeness_extra/images/ripe_106.jpg,train,pHash,2
+public/raw/banana_ripeness_extra/images/ripe_109.jpg,train,public/raw/banana_ripeness_extra/images/ripe_108.jpg,train,pHash,2
+public/raw/banana_ripeness_extra/images/ripe_120.jpg,train,public/raw/banana_ripeness_extra/images/ripe_119.jpg,train,pHash,2
+public/raw/banana_ripeness_extra/images/ripe_121.jpg,train,public/raw/banana_ripeness_extra/images/ripe_119.jpg,train,pHash,4
+public/raw/banana_ripeness_extra/images/ripe_125.jpg,train,merged/public/images/mbkinaci_5f0f392049d4cd.jpg,train,pHash,6
+public/raw/banana_ripeness_extra/images/ripe_135.jpg,train,public/raw/banana_ripeness_extra/images/ripe_134.jpg,train,pHash,6
+public/raw/banana_ripeness_extra/images/ripe_167.jpg,train,merged/dfv16/images/dfv16_d293a881b040e7.jpg,train,pHash,6
+public/raw/banana_ripeness_extra/images/unripe_014.jpg,train,public/raw/banana_ripeness_extra/images/overripe_023.jpg,train,pHash,6
+public/raw/banana_ripeness_extra/images/unripe_018.jpg,train,public/raw/banana_ripeness_extra/images/overripe_021.jpg,train,pHash,6
+public/raw/banana_ripeness_extra/images/unripe_019.jpg,train,public/raw/banana_ripeness_extra/images/unripe_011.jpg,train,pHash,6
+public/raw/banana_ripeness_extra/images/unripe_026.jpg,train,merged/public/images/mbkinaci_636814466a6fc1.jpg,train,pHash,6
+public/raw/banana_ripeness_extra/images/unripe_029.jpg,train,public/raw/banana_ripeness_extra/images/unripe_027.jpg,train,pHash,6
+public/raw/banana_ripeness_extra/images/unripe_080.jpg,train,public/raw/banana_ripeness_extra/images/unripe_079.jpg,train,pHash,4
+public/raw/banana_ripeness_extra/images/unripe_091.jpg,train,public/raw/banana_ripeness_extra/images/unripe_090.jpg,train,pHash,2
+public/raw/banana_ripeness_extra/images/unripe_092.jpg,train,public/raw/banana_ripeness_extra/images/unripe_090.jpg,train,pHash,4
+public/raw/banana_ripeness_extra/images/unripe_095.jpg,train,public/raw/banana_ripeness_extra/images/unripe_094.jpg,train,pHash,2
+public/raw/banana_ripeness_extra/images/unripe_135.jpg,train,public/raw/banana_ripeness_extra/images/unripe_093.jpg,train,pHash,6
+public/raw/banana_ripeness_extra/images/unripe_154.jpg,train,merged/public/images/open_images_v7_d7267aabe2471c.jpg,train,pHash,6
+public/raw/banana_ripeness_extra/images/unripe_201.jpg,train,public/raw/banana_ripeness_extra/images/overripe_014.jpg,train,pHash,4
+public/raw/banana_ripeness_extra/images/unripe_212.jpg,train,merged/dfv16/images/dfv16_19525ab25bbf22.jpg,train,pHash,6
+public/raw/banana_ripeness_extra/images/unripe_215.jpg,train,merged/dfv16/images/dfv16_0a981b88f93cca.jpg,train,pHash,6
+public/raw/applegrowth/data/data_20/20240826_135149_tree_37-2_5.jpg,train,merged/applegrowth/images/applegrowth_be0275d35288b7.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20230823_113140_pillnitz_apple_middle_fruit_tree_36-2_6.jpg,train,merged/applegrowth/images/applegrowth_fc4a5dd4d27c4a.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_134914_tree_36-5_2.jpg,train,merged/applegrowth/images/applegrowth_ee2e6ea9580375.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_135851.jpg,train,merged/applegrowth/images/applegrowth_28781a06abf06f.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_134939-2.jpg,train,merged/applegrowth/images/applegrowth_24f900f15213c6.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_134534.jpg,train,merged/applegrowth/images/applegrowth_d649a7090ccefb.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_135337_tree_37-4_6.jpg,train,merged/applegrowth/images/applegrowth_553743c8a53b6a.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_135144.jpg,train,merged/applegrowth/images/applegrowth_c78f6689b5e284.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_134647_tree_36-2_6.jpg,train,merged/applegrowth/images/applegrowth_bb512fbdbcaf84.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_134914-2.jpg,train,merged/applegrowth/images/applegrowth_ee2e6ea9580375.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20230823_113141_pillnitz_apple_middle_fruit_tree_36-3_7.jpg,train,merged/applegrowth/images/applegrowth_9ab64b14bb7eb4.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_134939_tree_36-5_6.jpg,train,merged/applegrowth/images/applegrowth_24f900f15213c6.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_135536.jpg,train,merged/applegrowth/images/applegrowth_1d2a04e0f2b7f7.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_135215_tree_37-3_1.jpg,train,merged/applegrowth/images/applegrowth_cd69d92a2c7aa1.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20230823_113054_pillnitz_apple_middle_fruit_tree_36-2_2.jpg,train,merged/applegrowth/images/applegrowth_daa76edbf02959.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_134821_tree_36-4_2.jpg,train,merged/applegrowth/images/applegrowth_2930e3ffa60104.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_135618_tree_38-2_4.jpg,train,public/raw/applegrowth/data/data_20/20240826_135618.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_135715_tree_38-3_5.jpg,train,merged/applegrowth/images/applegrowth_401ad75a1d4d5b.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_135154.jpg,train,merged/applegrowth/images/applegrowth_7263a306217cca.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_134818_tree_36-4_1.jpg,train,public/raw/applegrowth/data/data_20/20240826_134818.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20230823_113130_pillnitz_apple_middle_fruit_tree_36-2_5.jpg,train,merged/applegrowth/images/applegrowth_c35903e28b7e7f.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_134637.jpg,train,public/raw/applegrowth/data/data_20/20240826_134637-2.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_135333_tree_37-4_5.jpg,train,merged/applegrowth/images/applegrowth_19eb5bf2602b56.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_134918_tree_36-5_3.jpg,train,public/raw/applegrowth/data/data_20/20240826_134918.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_140118.jpg,train,public/raw/applegrowth/data/data_20/20240826_140118_tree_39-1_1.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_135243_tree_37-3_5.jpg,train,public/raw/applegrowth/data/data_20/20240826_135243.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_135802.jpg,train,merged/applegrowth/images/applegrowth_e7cc7cfbe03dae.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_134922.jpg,train,public/raw/applegrowth/data/data_20/20240826_134922_tree_36-5_4.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_135859_tree_38-5_6.jpg,train,public/raw/applegrowth/data/data_20/20240826_135859.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_135315.jpg,train,public/raw/applegrowth/data/data_20/20240826_135315_tree_37-4_2.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_135745.jpg,train,public/raw/applegrowth/data/data_20/20240826_135745_tree_38-4_2.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_134739_tree_36-3_4.jpg,train,merged/applegrowth/images/applegrowth_e8dd640dc6bf41.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_134840.jpg,train,public/raw/applegrowth/data/data_20/20240826_134840_tree_36-4_5.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_135420_tree_37-5_4.jpg,train,merged/applegrowth/images/applegrowth_0e0743285c3547.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_135154_tree_37-2_6.jpg,train,merged/applegrowth/images/applegrowth_7263a306217cca.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_134922-2.jpg,train,public/raw/applegrowth/data/data_20/20240826_134922_tree_36-5_4.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_134641-2.jpg,train,public/raw/applegrowth/data/data_20/20240826_134641.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_135149.jpg,train,merged/applegrowth/images/applegrowth_be0275d35288b7.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_134918-2.jpg,train,public/raw/applegrowth/data/data_20/20240826_134918.jpg,train,pHash,0
+public/raw/applegrowth/data/data_21/20240826_144701-2.jpg,train,public/raw/applegrowth/data/data_20/20240826_144701.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_134547.jpg,train,public/raw/applegrowth/data/data_20/20240826_134547_tree_36-1_5.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_134729.jpg,train,merged/applegrowth/images/applegrowth_89eb07a69b9ca4.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_134625-2.jpg,train,public/raw/applegrowth/data/data_20/20240826_134625_tree_36-2_2.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_135759_tree_38-4_4.jpg,train,public/raw/applegrowth/data/data_20/20240826_135759.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_134747.jpg,train,public/raw/applegrowth/data/data_20/20240826_134747_tree_36-3_6.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_134625.jpg,train,public/raw/applegrowth/data/data_20/20240826_134625_tree_36-2_2.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_143731-2.jpg,train,public/raw/applegrowth/data/data_20/20240826_143731.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_134620_tree_36-2_1.jpg,train,public/raw/applegrowth/data/data_20/20240826_134620.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_134825.jpg,train,merged/applegrowth/images/applegrowth_267563b47d08eb.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_134835.jpg,train,public/raw/applegrowth/data/data_20/20240826_134835_tree_36-4_4.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_134629-2.jpg,train,public/raw/applegrowth/data/data_20/20240826_134629_tree_36-2_3.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_135144-2.jpg,train,merged/applegrowth/images/applegrowth_c78f6689b5e284.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_134550_tree_36-1_6.jpg,train,merged/applegrowth/images/applegrowth_4b805c7aa43b42.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_145759.jpg,train,public/raw/applegrowth/data/data_21/20240826_145759-2.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_134726_tree_36-3_2.jpg,train,public/raw/applegrowth/data/data_20/20240826_134726.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_134641_tree_36-2_5.jpg,train,public/raw/applegrowth/data/data_20/20240826_134641.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_134910-2.jpg,train,public/raw/applegrowth/data/data_20/20240826_134910.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20230823_113143_pillnitz_apple_middle_fruit_tree_36-3_1.jpg,train,public/raw/applegrowth/data/data_20/20230823_113143_pillnitz_apple_middle_fruit_tree_36-2_1.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_134629.jpg,train,public/raw/applegrowth/data/data_20/20240826_134629_tree_36-2_3.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_135430_tree_37-5_6.jpg,train,merged/applegrowth/images/applegrowth_02e581f51c191b.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_135238.jpg,train,public/raw/applegrowth/data/data_20/20240826_135238_tree_37-3_4.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_135329_tree_37-4_4.jpg,train,public/raw/applegrowth/data/data_20/20240826_135329.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_134844_tree_36-4_6.jpg,train,public/raw/applegrowth/data/data_20/20240826_134844.jpg,train,pHash,0
+public/raw/applegrowth/data/data_21/20240826_144351-2.jpg,train,merged/applegrowth/images/applegrowth_79b9f6d357babb.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_135649.jpg,train,public/raw/applegrowth/data/data_20/20240826_135649_tree_38-3_1.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_135049.jpg,train,public/raw/applegrowth/data/data_20/20240826_135049_tree_37-1_1.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_134934_tree_36-5_5.jpg,train,merged/applegrowth/images/applegrowth_8f52f010f3acc7.jpg,train,pHash,0
+public/raw/applegrowth/data/data_21/20240826_145437-2.jpg,train,public/raw/applegrowth/data/data_20/20240826_145437.jpg,train,pHash,0
+public/raw/applegrowth/data/data_21/20240826_150048-2.jpg,train,public/raw/applegrowth/data/data_20/20240826_150048.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_135741.jpg,train,public/raw/applegrowth/data/data_20/20240826_135741_tree_38-4_1.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_134723.jpg,train,public/raw/applegrowth/data/data_20/20240826_134723_tree_36-3_1.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_134539.jpg,train,public/raw/applegrowth/data/data_20/20240826_134539_tree_36-1_3.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_135749.jpg,train,merged/applegrowth/images/applegrowth_ca2367605e5ae7.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_135708_tree_38-3_4.jpg,train,public/raw/applegrowth/data/data_20/20240826_135708.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_135807_tree_38-4_6.jpg,train,public/raw/applegrowth/data/data_20/20240826_135807.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_135719.jpg,train,public/raw/applegrowth/data/data_20/20240826_135719_tree_38-3_6.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_134647-2.jpg,train,merged/applegrowth/images/applegrowth_bb512fbdbcaf84.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_143628.jpg,train,public/raw/applegrowth/data/data_20/20240826_143628-2.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_134637_tree_36-2_4.jpg,train,public/raw/applegrowth/data/data_20/20240826_134637-2.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_135654.jpg,train,public/raw/applegrowth/data/data_20/20240826_135654_tree_38-3_2.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_135359_tree_37-5_1.jpg,train,merged/applegrowth/images/applegrowth_fce7c83d3ac96e.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_135541_tree_38-1_6.jpg,train,public/raw/applegrowth/data/data_20/20240826_135541.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_134545.jpg,train,public/raw/applegrowth/data/data_20/20240826_134545_tree_36-1_4.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_144221.jpg,train,public/raw/applegrowth/data/data_20/20240826_144221-2.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_134743.jpg,train,public/raw/applegrowth/data/data_20/20240826_134743_tree_36-3_5.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_134536.jpg,train,public/raw/applegrowth/data/data_20/20240826_134536_tree_36-1_2.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_134910_tree_36-5_1.jpg,train,public/raw/applegrowth/data/data_20/20240826_134910.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_134620-2.jpg,train,public/raw/applegrowth/data/data_20/20240826_134620.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_134934-2.jpg,train,merged/applegrowth/images/applegrowth_8f52f010f3acc7.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_135855.jpg,train,merged/applegrowth/images/applegrowth_043a688b16c8ba.jpg,train,pHash,0
+public/raw/coco_expansion/000000220348.jpg,train,merged/finetune_oi/images/open_images_v7_17c308ee3e80fc.jpg,train,pHash,0
+public/raw/coco_expansion/000000396608.jpg,train,merged/public/images/open_images_v7_d3071a31dd17aa.jpg,train,pHash,0
+public/raw/coco_expansion/000000406743.jpg,train,merged/finetune_oi/images/open_images_v7_6b624fff84e738.jpg,train,pHash,0
+public/raw/oi_expansion/train/data/01e6f55bc3f568b3.jpg,train,merged/public/images/lakshay_9f5caadf3a43a6.jpg,train,pHash,2
+public/raw/oi_expansion/train/data/507293481498db41.jpg,train,val_sets/val_kaggle/images/mbkinaci_c70150ffd473a8.jpg,val_kaggle,pHash,6
+public/raw/oi_expansion/train/data/529bf35cd6a22af0.jpg,train,merged/public/images/lakshay_822ea5e40391f5.jpg,train,pHash,6
+public/raw/oi_expansion/train/data/7a35e157f02bb9e4.jpg,train,merged/public/images/open_images_v7_5ff13937105ebd.jpg,train,pHash,0
+public/raw/dfv16_full/images/B_MFV_2829_JPG.rf.8c2c7ecfa10beee3f2fed9867ac0abf4.jpg,train,merged/dfv16/images/dfv16_e4a19eb63fa058.jpg,train,pHash,6
+public/raw/coco_expansion/000000013145.jpg,train,val_sets/val_oi/images/open_images_v7_3fbaf690465cb9.jpg,val_oi,pHash,0
+public/raw/coco_expansion/000000396193.jpg,train,val_sets/val_oi/images/open_images_v7_db2ef19e7e9079.jpg,val_oi,pHash,0
+public/raw/oi_expansion/train/data/7ba5f1f9d5f87dc1.jpg,train,,,В кадре с пустой разметкой видны возможные целевые плоды,
+public/raw/oi_expansion/train/data/08f5467c87aeaa77.jpg,train,,,В кадре с пустой разметкой видны возможные целевые плоды,
+public/raw/oi_expansion/train/data/1333066f6c1fdc81.jpg,train,,,В кадре с пустой разметкой видны возможные целевые плоды,
+public/raw/oi_expansion/train/data/ce339e4cb694bba4.jpg,train,,,В кадре с пустой разметкой видны возможные целевые плоды,
+public/raw/oi_expansion/train/data/1dea87c12f8b6eca.jpg,train,,,В кадре с пустой разметкой видны возможные целевые плоды,

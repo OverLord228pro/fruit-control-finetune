@@ -200,14 +200,17 @@ def orchard_apples(raw, limit, seed, download):
         image_url = f"{url}/{quote(path.as_posix())}"
         if download:
             fetch(image_url, image)
-        boxes = [yolo_box(CLASS_IDS["apple"], x, y, x + w, y + h)
-                 for box in row["ground_truth"]["detections"] if box["label"] == "apple"
-                 for x, y, w, h in [box["bounding_box"]]]
+        try:
+            boxes = [yolo_box(CLASS_IDS["apple"], x, y, x + w, y + h)
+                     for box in row["ground_truth"]["detections"] if box["label"] == "apple"
+                     for x, y, w, h in [box["bounding_box"]]]
+        except ValueError:
+            return None
         return Frame(image, boxes, "applegrowth", "CC BY 4.0", "train",
                      image_url, "Fraunhofer HHI / Fraunhofer IVI", negative_kind="orchard")
 
     with ThreadPoolExecutor(max_workers=10) as pool:
-        return list(pool.map(frame, selected))
+        return [row for row in pool.map(frame, selected) if row is not None and row.boxes]
 
 
 def polygon_boxes(lines, class_id):

@@ -58,11 +58,13 @@ def run(args):
     start = perf_counter()
     data, train, control = training_lists(args.data_dir.resolve(), work, args.control, args.seed,
                                           args.manifest, args.replay_limit)
+    if train < args.min_train:
+        raise ValueError(f"В train {train} фото, нужно минимум {args.min_train}")
     model = load_model(args.weights)
     model.add_callback("on_train_batch_end", limit_callback(start, args.minutes))
     model.add_callback("on_fit_epoch_end", limit_callback(start, args.minutes))
     options = dict(data=str(data), project=str(work), name="yolo", epochs=args.epochs, patience=args.patience,
-                   imgsz=args.imgsz, batch=args.batch, amp=True, cache="ram", cos_lr=True,
+                   imgsz=args.imgsz, batch=args.batch, amp=True, cache=args.cache, cos_lr=True,
                    hsv_h=0.015, optimizer="AdamW", lr0=args.lr0, device=0, seed=args.seed,
                    workers=args.workers, plots=False, freeze=args.freeze, exist_ok=False)
     details = dict(name=args.name, command=["python", "-m", "ml.finetune", *sys.argv[1:]],
@@ -94,12 +96,14 @@ def main():
     parser.add_argument("--freeze", type=int, default=0)
     parser.add_argument("--lr0", type=float, default=0.001)
     parser.add_argument("--workers", type=int, default=0)
+    parser.add_argument("--cache", choices=("ram", "disk"), default="ram")
     parser.add_argument("--replay-limit", type=int, default=0, help="число прежних кадров вместе со всеми новыми")
+    parser.add_argument("--min-train", type=int, default=1, help="минимум фактических кадров после выделения контроля")
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
     if not 0 < args.minutes <= 180 or args.epochs < 1 or args.batch < 1 or args.patience < 1:
         parser.error("Проверьте эпохи, patience, batch и бюджет от 0 до 180 минут")
-    if not math.isfinite(args.lr0) or args.lr0 <= 0 or args.workers < 0 or args.replay_limit < 0:
+    if not math.isfinite(args.lr0) or args.lr0 <= 0 or args.workers < 0 or args.replay_limit < 0 or args.min_train < 1:
         parser.error("Укажите положительный lr0, workers и replay-limit от 0")
     if Path(args.name).name != args.name or args.name in {".", ".."}:
         parser.error("Имя запуска должно быть простым именем папки")
