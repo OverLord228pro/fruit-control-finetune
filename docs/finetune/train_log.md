@@ -42,3 +42,7 @@ python -m ml.finetune --data-dir "путь к data" --output "путь к runs" 
 ```powershell
 python -m ml.finetune --data-dir "путь к data" --output "путь к runs" --name C --manifest curated_manifest.csv --epochs 20 --patience 10 --imgsz 640 --batch 8 --minutes 63 --hypothesis "Исключение кадров с явными ошибками рамок уменьшит ложные orange и пропуски целых плодов"
 ```
+
+Фактически 20 эпох за 62 мин 04 с. Медиана эпохи — 184,01 с. Ошибка классов train снизилась с 2,078 до 0,998, на контроле с 2,612 до 1,361. Лучший контрольный mAP50:95 на эпохе 17 равен 0,439, на 20-й — 0,437. На последних эпохах качество вышло на плато. [Аргументы](runs/C/args.yaml) · [CSV](runs/C/results.csv) · [Консоль](runs/C/console.log)
+
+Суммарно A, B и C заняли 2 ч 52 мин 56 с с сохранением весов. Сравнение лучших чекпойнтов приведено в [отчёте на неизменном val и val_hard](results.md).

@@ -1,0 +1,7 @@
+
+Downloading https://ultralytics.com/assets/Arial.ttf to 'C:\Users\pchel\AppData\Local\Temp\fruit-control-yolo\Ultralytics\Arial.ttf': 100% ━━━━━━━━━━━━ 755.1KB 8.0MB/s 0.1s
+
+val: Caching images (0.0GB RAM): 32% ━━━╸──────── 52/159 155.2it/s 0.1s<0.7s
+val: Caching images (0.1GB RAM): 84% ━━━━━━━━━━── 135/159 357.6it/s 0.2s<0.1s
+val: Caching images (0.2GB RAM): 100% ━━━━━━━━━━━━ 159/159 671.5it/s 0.2s
+Лучший чекпойнт: C:\Users\pchel\AppData\Local\Temp\fruit-control-runs\C\yolo\weights\best.pt
