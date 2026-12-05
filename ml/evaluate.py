@@ -87,6 +87,36 @@ def read_observations(data, rows, model, size, device, confidence=0.001):
     return frames
 
 
+def dense_diagnostics(frames, threshold):
+    """Проверяет недосчёт в плотной выкладке и ошибки яблоко/груша."""
+    from collections import Counter
+
+    from ml.metrics import iou
+
+    dense = [frame for frame in frames if len(frame.truth) >= 5]
+    missing, extra = Counter(), Counter()
+    confused = Counter()
+    for frame in frames:
+        targets = list(frame.truth)
+        detections = sorted((item for item in frame.predicted if item[1] >= threshold),
+                            key=lambda item: -item[1])
+        for kind, _, box in detections:
+            score, index = max(((iou(box, truth), i) for i, (_, truth) in enumerate(targets)),
+                               default=(0.0, -1))
+            if score >= 0.50:
+                correct, _ = targets.pop(index)
+                if {correct, kind} == {0, 2}:
+                    confused[(correct, kind)] += 1
+        if len(frame.truth) >= 5:
+            expected = Counter(kind for kind, _ in frame.truth)
+            actual = Counter(kind for kind, _, _ in detections)
+            missing.update(expected - actual)
+            extra.update(actual - expected)
+    return dict(dense_images=len(dense), dense_undercount=sum(missing.values()),
+                dense_overcount=sum(extra.values()), apple_as_pear=confused[(0, 2)],
+                pear_as_apple=confused[(2, 0)])
+
+
 def compare(data, models, device, destination, baseline_threshold, image_size=None, manifest="data_manifest.csv"):
     """Оценивает несколько чекпойнтов на одинаковых фото и держит hard вне подбора порога."""
     from ml.eval_summary import scores_at
@@ -133,6 +163,7 @@ def compare(data, models, device, destination, baseline_threshold, image_size=No
             orange = scores_at([matches(mixed, cls, 0.50) for cls in range(4)], threshold)["orange"]
             result.update(no_orange=len(without_orange), fp_orange_frames=false_orange,
                           mixed_orange_boxes=orange["boxes"], mixed_orange_recall=orange["recall"],
+                          dense_diagnostics=dense_diagnostics(frames, threshold),
                           mean_ms=mean([frame.milliseconds for frame in frames]))
             groups[key] = result
         source = "исходный конфиг" if name == "baseline" else "val_own" if own else "val"
@@ -180,6 +211,12 @@ def comparison_markdown(report):
                       f"кадров без апельсинов. На кадрах с лимоном, лаймом или мандарином это "
                       f"{citrus['false_oranges']} из {citrus['images']}. Recall orange на смешанных кадрах "
                       f"{recall} ({mixed} эталонных рамок)."]
+            detail = result.get("dense_diagnostics")
+            if detail:
+                lines += ["", f"Кадров с 5+ плодами: {detail['dense_images']}. Суммарный недосчёт по классам "
+                          f"{detail['dense_undercount']}, пересчёт {detail['dense_overcount']}. "
+                          f"При IoU ≥ 0,50 яблоко распознано как груша {detail['apple_as_pear']} раз, "
+                          f"груша как яблоко {detail['pear_as_apple']} раз."]
     return "\n".join(lines) + "\n"
 
 
