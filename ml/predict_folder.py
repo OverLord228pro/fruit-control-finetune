@@ -33,16 +33,21 @@ def check_freeze(freeze, weights, cfg):
     return state
 
 
+def input_photos(folder: Path) -> list[Path]:
+    photos = sorted(file for file in folder.rglob("*") if file.is_file() and file.suffix.lower() in IMAGE_EXTS)
+    if not photos:
+        raise ValueError(f"В {folder} нет JPEG/PNG")
+    if len({file.with_suffix("").as_posix().casefold() for file in photos}) != len(photos):
+        raise ValueError("Два фото с разными расширениями имеют одинаковое имя для TXT")
+    return photos
+
+
 def run(folder: Path, output: Path, weights: Path, device: str, freeze: Path | None = None) -> None:
     cfg = settings()
     frozen = check_freeze(freeze, weights, cfg) if freeze is not None else None
     if output.resolve().is_relative_to(folder.resolve()):
         raise ValueError("Папка результатов должна лежать отдельно от исходных кадров")
-    photos = sorted(file for file in folder.rglob("*") if file.is_file() and file.suffix.lower() in IMAGE_EXTS)
-    if not photos:
-        raise ValueError(f"В {folder} нет JPEG/PNG")
-    if len({file.with_suffix("") for file in photos}) != len(photos):
-        raise ValueError("Два фото с разными расширениями имеют одинаковое имя для TXT")
+    photos = input_photos(folder)
     model = load_model(weights)
     predict(model, photos[0], cfg.conf_low, cfg.imgsz, device)
     output.mkdir(parents=True, exist_ok=True)
