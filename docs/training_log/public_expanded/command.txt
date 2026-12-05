@@ -1,1 +1,0 @@
-$REPO/.venv/bin/yolo detect train model=weights/stage1.pt data=$REPO/docs/training_log/public_expanded/dataset.yaml epochs=4 imgsz=416 batch=12 device=mps seed=42 workers=0 patience=6 amp=False plots=False cache=False mosaic=0.25 project=$REPO/runs/fruit_control name=public_expanded exist_ok=True

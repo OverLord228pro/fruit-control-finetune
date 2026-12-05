@@ -1,6 +1,4 @@
-"""Хранит результаты приёмки в SQLite и JPEG/PNG в storage/images.
-Каждая операция открывает и закрывает своё соединение.
-"""
+"""Хранит результаты приёмки в SQLite и JPEG/PNG в storage/images."""
 
 import os
 import sqlite3

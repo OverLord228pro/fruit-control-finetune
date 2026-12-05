@@ -1,5 +1,3 @@
-// Обрабатывает новую поставку от выбора снимка до записи результата.
-// Во время запроса ввод блокируется, чтобы фото и накладная не разошлись.
 import { useEffect, useRef, useState } from "react";
 import BatchPassport from "./BatchPassport";
 import Comparison from "./Comparison";

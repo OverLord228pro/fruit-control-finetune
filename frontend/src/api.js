@@ -1,5 +1,3 @@
-// Выполняет HTTP-запросы к FastAPI и приводит ошибки к общему формату.
-// Файлы отправляются через FormData, JSON — через обычный fetch.
 export async function request(path, options) {
   const response = await fetch(path, options);
   const data = await response.json().catch(() => null);

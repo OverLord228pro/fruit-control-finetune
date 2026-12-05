@@ -1,5 +1,3 @@
-// Запускает React и переключает приёмку, историю и выбранную сцену.
-// Все страницы используют API с общего адреса Vite.
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
 import { History, Scene } from "./History";

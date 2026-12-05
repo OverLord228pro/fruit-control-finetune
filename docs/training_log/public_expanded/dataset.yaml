@@ -1,8 +1,0 @@
-path: $REPO/data/expanded
-train: $REPO/docs/training_log/public_expanded/train.txt
-val: $REPO/docs/training_log/public_expanded/control.txt
-names:
-- apple
-- banana
-- pear
-- orange

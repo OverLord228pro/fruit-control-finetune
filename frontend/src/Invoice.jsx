@@ -1,5 +1,3 @@
-// Принимает накладную текстом или через четыре числовых поля.
-// Разбор текста выполняет Python-парсер через API.
 import { FRUITS } from "./fruit";
 
 export default function Invoice({ mode, setMode, text, setText, manual, setManual, disabled }) {

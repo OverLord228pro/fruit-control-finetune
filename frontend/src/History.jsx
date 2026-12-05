@@ -1,5 +1,3 @@
-// Загружает историю и показывает сохранённую сцену с рамками.
-// Экспортирует выбранные сцены или всю историю в CSV и JSON.
 import { useEffect, useState } from "react";
 import BatchPassport from "./BatchPassport";
 import Comparison from "./Comparison";

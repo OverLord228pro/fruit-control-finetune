@@ -1,5 +1,3 @@
-// Показывает найденные и ожидаемые количества по классам.
-// В новой приёмке открывает проверку спорных рамок выбранного фрукта.
 import { FRUITS } from "./fruit";
 
 function reviewText({ expected, found, uncertain }) {
