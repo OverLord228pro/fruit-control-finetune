@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-05T07:10:37+03:00",
+  "commit": "de7a79fff3b58ab6a4e41f509aefde9c38dd6ddb",
+  "purpose": "public_demo",
+  "weights": "weights/best.pt",
+  "weights_sha256": "2d800c43ea9dee3bbd7fcbf549ae46a82d3468f616887280d390ecd1da23cf74",
+  "config_path": "backend/app/config.json",
+  "config": {
+    "conf_low": 0.1,
+    "conf_work": 0.3,
+    "imgsz": 640
+  },
+  "classes": [
+    "apple",
+    "banana",
+    "pear",
+    "orange"
+  ],
+  "versions": {
+    "torch": "2.9.1+cu128",
+    "torchvision": "0.24.1+cu128",
+    "ultralytics": "8.4.227",
+    "Pillow": "13.0.0",
+    "fastapi": "0.165.1"
+  }
+}
