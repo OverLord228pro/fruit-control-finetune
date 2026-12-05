@@ -1,6 +1,7 @@
 // Обрабатывает новую поставку от выбора снимка до записи результата.
 // Во время запроса ввод блокируется, чтобы фото и накладная не разошлись.
 import { useEffect, useRef, useState } from "react";
+import BatchPassport from "./BatchPassport";
 import Comparison from "./Comparison";
 import Invoice from "./Invoice";
 import Photo from "./Photo";
@@ -18,7 +19,9 @@ export default function Workspace({ openScene }) {
   const [focusedClass, setFocusedClass] = useState(null);
   const [busy, setBusy] = useState("");
   const [error, setError] = useState("");
+  const [dragging, setDragging] = useState(false);
   const photoPanel = useRef(null);
+  const picker = useRef(null);
 
   useEffect(() => {
     if (!image) return;
@@ -32,6 +35,15 @@ export default function Workspace({ openScene }) {
     setResult(null);
     setFocusedClass(null);
     setError("");
+  }
+
+  function choosePhoto(file) {
+    if (!file || busy) return;
+    if (!/\.(jpe?g|png)$/i.test(file.name)) {
+      setError("Выберите изображение JPEG или PNG");
+      return;
+    }
+    update(setImage, file);
   }
 
   async function analyze(event) {
@@ -81,19 +93,28 @@ export default function Workspace({ openScene }) {
 
   return (
     <>
-      <header className="page-title"><h1>Новая приёмка</h1>
+      <header className="page-title workspace-title"><h1>Новая приёмка</h1>
         <p>Загрузите фото поставки и сверьте фрукты с накладной.</p></header>
       <form className="workspace" onSubmit={analyze}>
-        <section className="panel" id="review-photo" ref={photoPanel}>
+        <section className="panel photo-panel" id="review-photo" ref={photoPanel}>
           <div className="panel-heading"><h2>Фото поставки</h2>
             <label className="button secondary upload">{image ? "Заменить фото" : "Выбрать фото"}
-              <input type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png" disabled={!!busy}
+              <input type="file" ref={picker} accept="image/jpeg,image/png,.jpg,.jpeg,.png" disabled={!!busy}
                 aria-label={image ? "Заменить фото" : "Выбрать фото"}
-                onChange={(e) => e.target.files[0] && update(setImage, e.target.files[0])} />
+                onChange={(e) => { choosePhoto(e.target.files[0]); e.target.value = ""; }} />
             </label>
           </div>
-          {url ? <Photo url={url} detection={result?.detection} focusedClass={focusedClass} />
-            : <div className="empty-photo">Загрузите JPEG или PNG</div>}
+          <div className={`upload-stage${dragging ? " drag-over" : ""}`} aria-busy={!!busy}
+            onDragOver={(event) => { event.preventDefault(); if (!busy) setDragging(true); }}
+            onDragLeave={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setDragging(false); }}
+            onDrop={(event) => { event.preventDefault(); setDragging(false); choosePhoto(event.dataTransfer.files[0]); }}>
+            {url ? <Photo url={url} detection={result?.detection} focusedClass={focusedClass} /> :
+              <button type="button" className="empty-photo" onClick={() => picker.current?.click()} disabled={!!busy}>
+                <span className="focus-mark" aria-hidden="true"><i /></span>
+                <strong>Перетащите фото сюда</strong><span>или выберите JPEG или PNG</span>
+              </button>}
+            {busy === "Проверяем фото…" && <div className="scan-line" aria-hidden="true" />}
+          </div>
           {image && <p className="file-name">{image.name}</p>}
           {result?.detection.model === "stage1" && <p className="hint">Демонстрационная модель, обученная на открытых данных.</p>}
         </section>
@@ -111,9 +132,12 @@ export default function Workspace({ openScene }) {
           {error && <p className="hint error" role="alert">{error}</p>}
         </section>
       </form>
-      {result && <div className="panel result-panel">
-        <Comparison rows={result.rows} focusedClass={focusedClass} onFocus={focusReview} />
-        <button className="button primary save" disabled={!!busy} onClick={save}>Сохранить в историю</button>
+      {result && <div className="result-layout">
+        <div className="panel result-panel">
+          <Comparison rows={result.rows} focusedClass={focusedClass} onFocus={focusReview} />
+          <button className="button primary save" disabled={!!busy} onClick={save}>Сохранить в историю</button>
+        </div>
+        <BatchPassport counts={result.detection.counts} />
       </div>}
     </>
   );

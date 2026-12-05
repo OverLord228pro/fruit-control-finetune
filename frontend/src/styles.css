@@ -2,11 +2,11 @@
    Цвета статусов сохраняют читаемость на светлом фоне. */
 :root {
   font: 16px/1.5 system-ui, sans-serif;
-  color: #1d2b24;
-  background: #f3f5ee;
-  --primary: #205a45;
-  --border: #dce5d8;
-  --muted: #526457;
+  color: #242d23;
+  background: #f7f5ea;
+  --primary: #24533a;
+  --border: #e4e6d5;
+  --muted: #596455;
 }
 * { box-sizing: border-box; }
 body { margin: 0; }
@@ -28,9 +28,11 @@ button { cursor: pointer; }
   text-decoration: none;
   cursor: pointer;
 }
-.primary { background: var(--primary); color: #fff; }
+.primary { background: var(--primary); color: #fff; box-shadow: 0 3px 0 #173522; }
 .primary:hover { background: #174433; }
-.secondary { background: #f6f8f3; color: var(--primary); border-color: var(--border); }
+.secondary { background: #f5f6ed; color: var(--primary); border-color: var(--border); }
+.button, nav button { transition: background-color .18s ease, box-shadow .18s ease, transform .18s ease; }
+.button:not(:disabled):active { transform: translateY(2px); box-shadow: none; }
 .secondary:hover { background: #e6eee2; }
 button:disabled, .upload:has(input:disabled) { opacity: .58; cursor: default; }
 .field { display: grid; gap: .3rem; font-size: .9rem; font-weight: 650; }
