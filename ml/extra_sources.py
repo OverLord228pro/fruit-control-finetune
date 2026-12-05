@@ -22,6 +22,9 @@ from ml.pear640_source import REPO as PEAR, REVISION
 COCO = "https://s3.amazonaws.com/images.cocodataset.org/annotations/annotations_trainval2017.zip"
 FRUITS = "johnatanvq/fruits-dataset"
 COCO_FRUITS = {"banana", "apple", "orange"}
+ORCHARD = "https://huggingface.co/datasets/Voxel51/AppleGrowthVision"
+ORCHARD_REVISION = "7a37e5dcefe577762fda84c7f24363abb65daff4"
+PACKEAT = "https://zenodo.org/records/16901178"
 
 
 def store_member(archive, member, output):
@@ -171,3 +174,68 @@ def hf_fruits(raw, revision):
     images = [name for name in sorted(names) if Path(name).suffix.lower() in {".jpg", ".jpeg", ".png"}]
     with ThreadPoolExecutor(max_workers=12) as pool:
         return [item for item in pool.map(frame, images) if item]
+
+
+def orchard_apples(raw, limit, seed, download):
+    root = raw / "applegrowth"
+    url = f"{ORCHARD}/resolve/{ORCHARD_REVISION}"
+    source = fetch(f"{url}/samples.json", root / "samples.json") if download else root / "samples.json"
+    rows = json.loads(source.read_text(encoding="utf-8"))["samples"]
+    eligible = [row for row in rows if 1 <= len((row.get("ground_truth") or {}).get("detections", [])) <= 25]
+    random.Random(seed).shuffle(eligible)
+    selected, scenes = [], set()
+    for row in eligible:
+        scene = row["group"]["_id"]["$oid"]
+        if scene not in scenes:
+            selected.append(row)
+            scenes.add(scene)
+        if len(selected) >= limit:
+            break
+
+    def frame(row):
+        path = Path(row["filepath"])
+        if path.is_absolute() or ".." in path.parts or path.parts[0] != "data":
+            raise ValueError(f"Неожиданный путь в AppleGrowthVision: {path}")
+        image = root / path
+        image_url = f"{url}/{quote(path.as_posix())}"
+        if download:
+            fetch(image_url, image)
+        boxes = [yolo_box(CLASS_IDS["apple"], x, y, x + w, y + h)
+                 for box in row["ground_truth"]["detections"] if box["label"] == "apple"
+                 for x, y, w, h in [box["bounding_box"]]]
+        return Frame(image, boxes, "applegrowth", "CC BY 4.0", "train",
+                     image_url, "Fraunhofer HHI / Fraunhofer IVI", negative_kind="orchard")
+
+    with ThreadPoolExecutor(max_workers=10) as pool:
+        return list(pool.map(frame, selected))
+
+
+def polygon_boxes(lines, class_id):
+    boxes = []
+    for line in lines:
+        _, *coords = line.split()
+        if len(coords) < 6 or len(coords) % 2:
+            raise ValueError("Для каждого полигона нужны минимум три пары координат")
+        xs, ys = list(map(float, coords[::2])), list(map(float, coords[1::2]))
+        boxes.append(yolo_box(class_id, min(xs), min(ys), max(xs), max(ys)))
+    return boxes
+
+
+def packeat_reviewed(raw, review):
+    kinds = json.loads(review.read_text(encoding="utf-8-sig"))
+    root = raw / "packeat"
+    prefix = "segmentation_train/segmentation_train/train/"
+    frames = []
+    with ZipFile(root / "segmentation_train.zip") as archive:
+        for name, kind in sorted(kinds.items()):
+            if not Path(name).stem.isdigit() or Path(name).name != name or Path(name).suffix != ".jpg":
+                raise ValueError(f"Неожиданное имя кадра PackEat: {name}")
+            image = store_member(archive, prefix + name, root / "reviewed" / name)
+            boxes = []
+            if kind in CLASS_IDS:
+                label = prefix + Path(name).with_suffix(".txt").name
+                lines = [line for line in archive.read(label).decode("utf-8-sig").splitlines() if line.strip()]
+                boxes = polygon_boxes(lines, CLASS_IDS[kind])
+            frames.append(Frame(image, boxes, "packeat", "CC BY 4.0", "train", PACKEAT,
+                                "S. Nesteruk, S. Illarionova и соавторы", negative_kind="retail" if boxes else kind))
+    return frames

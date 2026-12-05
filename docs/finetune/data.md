@@ -57,3 +57,16 @@ python -m ml.check_data --data-dir "путь к data" --report docs/finetune/dat
 ```powershell
 python -m ml.expand_finetune --data-dir "путь к data" --download --lvis-zip "путь к kaggle-lvis.zip" --lvis-excluded data/manifests/lvis_excluded.txt --hf-revision 7d00aa4b6417858053e53d95f5685cc414c2b9ba --dfv-limit 1020 --dfv-cache-only
 ```
+
+## Садовые и магазинные кадры для B
+
+- AppleGrowthVision добавил 144 кадра с яблоками в саду. Выбраны опубликованные рамки на кадрах с 1–25 плодами и по одному снимку на группу камер. Остальные 6 совпали с существующими кадрами по визуальному хэшу. [AppleGrowthVision](https://huggingface.co/datasets/Voxel51/AppleGrowthVision)
+- Из PackEat вручную просмотрены 165 изображений. У 117 подтверждены сами плоды и подходящая разметка. Полигоны яблок, бананов и груш переведены в прямоугольники. Кадры с виноградом и киви дают пустой TXT. Соответствие классов проверялось по фотографии, так как порядок ID масок отличается от порядка строк в `taxonomy.csv`. [PackEat, CC BY 4.0](https://zenodo.org/records/16901178)
+
+Итоговый пул B содержит 4 224 уникальных по применённой проверке кадра с 5 639 рамками apple, 1 763 banana, 1 818 pear и 5 433 orange. В нём 714 фоновых кадров. Основной val и `val_hard` те же. [Манифест B](../../data/manifests/retail_manifest.csv) · [Распределение](../../data/manifests/retail_stats.json)
+
+Для повтора используйте объединённый архив `segmentation_train.zip`, полученный соединением частей `001`–`009` в порядке номеров из карточки PackEat. Поместите его в `public/raw/packeat` внутри локального `data-dir`.
+
+```powershell
+python -m ml.expand_finetune --data-dir "путь к data" --base-manifest supplemental_manifest.csv --output-name retail --download --orchard-limit 150 --packeat-review data/manifests/packeat_review.json
+```

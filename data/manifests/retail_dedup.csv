@@ -1,0 +1,7 @@
+file,subset,matched_file,matched_subset,reason,distance
+public/raw/applegrowth/data/data_20/20240826_135149_tree_37-2_5.jpg,train,public/raw/applegrowth/data/data_20/20240826_135149-2.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20230823_113140_pillnitz_apple_middle_fruit_tree_36-2_6.jpg,train,public/raw/applegrowth/data/data_20/20230823_113140_pillnitz_apple_middle_fruit_tree_36-3_6.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_134914_tree_36-5_2.jpg,train,public/raw/applegrowth/data/data_20/20240826_134914.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_135851.jpg,train,public/raw/applegrowth/data/data_20/20240826_135851_tree_38-5_4.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_134939-2.jpg,train,public/raw/applegrowth/data/data_20/20240826_134939.jpg,train,pHash,0
+public/raw/applegrowth/data/data_20/20240826_134534.jpg,train,public/raw/applegrowth/data/data_20/20240826_134534_tree_36-1_1.jpg,train,pHash,0
