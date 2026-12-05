@@ -78,6 +78,13 @@
 
 Запуск `python -m ml.fresno_orange --data-dir "путь к data" --download`. При несовпадении суммы скачайте нужный файл версии `23199294` заново. Для повтора с готовыми архивами флаг `--download` можно опустить.
 
+### `ml/dfv_extend.py` и `ml/prepare_dense.py`
+
+- `select(docs, previous, count, holdout, seed)` читает распределение DFV16, исключает ранее взятые имена и выбирает кадры по комбинациям классов. `download_frames(root, selected, workers, cached_only)` получает пары JPEG/TXT, сверяет классы с манифестом и отдаёт `Frame`. `main()` пишет `candidates.json`.
+- `input_frames(data, pear_review)` читает кандидатов DFV16 и вручную проверенные рамки груш. `signature(frame)` считает визуальный хэш и ключ исходного кадра. `select(data, base, compare, candidates, excluded)` проверяет пересечения, применяет ручные исключения и пишет пары. `main()` создаёт `dense_manifest.csv` и `dense_excluded.csv`.
+
+Запуск `python -m ml.dfv_extend --data-dir "путь к data" --count 300 --holdout 60`, затем `python -m ml.prepare_dense --data-dir "путь к data" --reject data/manifests/dense_manual_excluded.json`. При ответе Zenodo `429` повторите первую команду с `--cached-only`, чтобы взять доступные пары. Для груш скачайте фото по карточкам из `commons_pears.json` в `public/raw/commons_pear` под именами из этого файла.
+
 ## Обучение и оценка
 
 ### `ml/finetune.py`

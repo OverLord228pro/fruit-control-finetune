@@ -87,16 +87,17 @@ def read_observations(data, rows, model, size, device, confidence=0.001):
     return frames
 
 
-def compare(data, models, device, destination, baseline_threshold, image_size=None):
+def compare(data, models, device, destination, baseline_threshold, image_size=None, manifest="data_manifest.csv"):
     """Оценивает несколько чекпойнтов на одинаковых фото и держит hard вне подбора порога."""
     from ml.eval_summary import scores_at
     from ml.metrics import matches
 
     cfg = settings()
     size = image_size or cfg.imgsz
-    rows = read_rows(data)
+    rows = read_rows(data, manifest)
     validation = [row for row in rows if row["subset"] in VAL_SETS]
     hard = [row for row in rows if row["subset"] == "val_hard"]
+    dense = [row for row in rows if row["subset"] == "val_dense"]
     if not validation or not hard:
         raise ValueError("Для сравнения нужны итоговые val и val_hard в одном манифесте")
     report = {"device": hardware(device), "imgsz": size, "models": {}}
@@ -113,6 +114,9 @@ def compare(data, models, device, destination, baseline_threshold, image_size=No
         parts = {"val": (val_frames, val_ap), "val_hard": (hard_frames, hard_ap)}
         if own:
             parts["val_own"] = own, [frame for frame in val_ap if frame.subset == "val_own"]
+        if dense:
+            parts["val_dense"] = (read_observations(data, dense, model, size, device, cfg.conf_low),
+                                  read_observations(data, dense, model, size, device))
         groups = {}
         for key, (frames, ranked) in parts.items():
             result = summarize(frames, threshold)
@@ -189,6 +193,7 @@ def main() -> None:
     parser.add_argument("--compare", nargs=2, action="append", metavar=("ИМЯ", "ВЕСА"))
     parser.add_argument("--baseline-threshold", type=float, default=0.30)
     parser.add_argument("--imgsz", type=int, help="общий размер входа при сравнении моделей")
+    parser.add_argument("--manifest", default="data_manifest.csv", help="манифест для --compare")
     args = parser.parse_args()
     if args.compare:
         models = {name: Path(file) for name, file in args.compare}
@@ -198,7 +203,8 @@ def main() -> None:
             parser.error("Порог baseline должен быть от 0 до 1")
         if args.imgsz is not None and (args.imgsz < 32 or args.imgsz % 32):
             parser.error("Размер входа должен быть положительным и кратным 32")
-        compare(args.data_dir, models, args.device or device_name(), args.report, args.baseline_threshold, args.imgsz)
+        compare(args.data_dir, models, args.device or device_name(), args.report, args.baseline_threshold,
+                args.imgsz, args.manifest)
         return
     if args.imgsz is not None:
         parser.error("Для --imgsz укажите сравнение через --compare")
