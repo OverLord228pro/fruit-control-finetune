@@ -34,6 +34,7 @@ def inspect(data: Path, rows: list[dict]) -> tuple[list[tuple], list[str]]:
     own = [row for row in available if row["source"] == "own"]
     train = [row for row in available if row["subset"] == "train"]
     own_train = [row for row in own if row["subset"] == "train"]
+    own_val = [row for row in own if row["subset"] == "val_own"]
     val = [row for row in available if row["subset"] in VAL_SETS]
     hard = [row for row in available if row["subset"] == "val_hard"]
     primary = [row for row in val if row["subset"] == "val_oi"]
@@ -41,6 +42,7 @@ def inspect(data: Path, rows: list[dict]) -> tuple[list[tuple], list[str]]:
     positives = sum(bool(int(row["boxes"])) for row in own)
     add("Собственная съёмка, фото с фруктами", "160", positives, positives >= 160)
     counts("Own train", own_train, (150, 30, 40))
+    counts("Own val", own_val, (50, 10, 15))
     counts("Open Images validation, основная часть", primary, (150, 0, 50))
     counts("Объединённый val", val, (150, 0, 50))
     ratio = sum(not int(row["boxes"]) for row in val) / len(val) if val else 0
@@ -88,8 +90,8 @@ def neighbor_notes(data: Path, own: list[dict]) -> list[str]:
     return notes
 
 
-def report(data: Path, output: Path) -> bool:
-    checks, notes = inspect(data, read_rows(data))
+def report(data: Path, output: Path, manifest: str = "data_manifest.csv") -> bool:
+    checks, notes = inspect(data, read_rows(data, manifest))
     lines = ["# Проверка данных", "", "| Требование | Минимум | Факт | Статус |",
              "|---|---:|---:|---|"]
     lines.extend("| " + " | ".join(map(str, check)) + " |" for check in checks)
@@ -104,6 +106,7 @@ def report(data: Path, output: Path) -> bool:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", type=Path, default=Path("data"))
+    parser.add_argument("--manifest", default="data_manifest.csv")
     parser.add_argument("--report", type=Path, default=Path("docs/data_report.md"))
     args = parser.parse_args()
-    raise SystemExit(0 if report(args.data_dir, args.report) else 1)
+    raise SystemExit(0 if report(args.data_dir, args.report, args.manifest) else 1)

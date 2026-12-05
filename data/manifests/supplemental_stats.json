@@ -1,0 +1,88 @@
+{
+  "train": {
+    "images": 3963,
+    "kinds": {
+      "positive": 2876,
+      "public_negative": 689,
+      "mixed": 398
+    },
+    "boxes": {
+      "banana": 1688,
+      "apple": 3566,
+      "orange": 5433,
+      "pear": 1766
+    },
+    "sources": {
+      "open_images_v7": 1980,
+      "lakshay": 616,
+      "mbkinaci": 240,
+      "pear640": 59,
+      "lvis_coco": 208,
+      "johnatanvq": 148,
+      "dfv16": 712
+    }
+  },
+  "val_oi": {
+    "images": 110,
+    "kinds": {
+      "positive": 68,
+      "mixed": 2,
+      "public_negative": 40
+    },
+    "boxes": {
+      "banana": 11,
+      "apple": 87,
+      "orange": 84,
+      "pear": 10
+    },
+    "sources": {
+      "open_images_v7": 110
+    }
+  },
+  "val_kaggle": {
+    "images": 60,
+    "kinds": {
+      "positive": 55,
+      "mixed": 5
+    },
+    "boxes": {
+      "apple": 35,
+      "banana": 40,
+      "orange": 42
+    },
+    "sources": {
+      "mbkinaci": 60
+    }
+  },
+  "val_pear": {
+    "images": 32,
+    "kinds": {
+      "positive": 28,
+      "mixed": 4
+    },
+    "boxes": {
+      "pear": 71,
+      "orange": 3,
+      "apple": 6
+    },
+    "sources": {
+      "open_images_v7_test_pear": 32
+    }
+  },
+  "val_hard": {
+    "images": 59,
+    "kinds": {
+      "positive": 16,
+      "mixed": 6,
+      "public_negative": 37
+    },
+    "boxes": {
+      "apple": 63,
+      "orange": 32,
+      "banana": 4
+    },
+    "sources": {
+      "open_images_v7": 59
+    }
+  }
+}

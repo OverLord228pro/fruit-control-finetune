@@ -26,11 +26,34 @@
 
 ## Воспроизведение
 
-Подготовьте базовый датасет по `docs/DATA.md`. Проверьте, что его ID и пары фото/TXT совпадают с `baseline_manifest.csv`. Рабочий `data-dir` удобно хранить за пределами синхронизируемой папки.
+Восстановите базовые кадры из `baseline_manifest.csv`. Рабочий `data-dir` удобно хранить за пределами синхронизируемой папки. При наличии локальных архивов Kaggle передайте их папку параметром `--archives`.
 
 ```powershell
+python -m ml.restore_baseline --data-dir "путь к data" --download
 python -m ml.prepare_finetune --data-dir "путь к data" --base-manifest data/manifests/baseline_manifest.csv --download --hard-selection data/manifests/val_hard_review.json
 python -m ml.check_data --data-dir "путь к data" --report docs/finetune/data_checks.md
 ```
 
-Вторая команда возвращает код 1 при невыполнении минимумов собственной съёмки. Сами проверки и размеры частей записываются при любом результате.
+`ml.check_data` возвращает код 1 при невыполнении минимумов собственной съёмки. Сами проверки и размеры частей записываются при любом результате.
+
+## Расширение после первого запуска
+
+- Pear640 получен из зафиксированной ревизии репозитория авторов. Взяты аннотации COCO из исходного train, преобразованные в YOLO. С одной исходной сцены сохраняется один фрагмент. [Pear640](https://github.com/ai-agriculture-circuits-and-systems/Pear640)
+- LVIS сопоставлен с оригинальными метаданными COCO. Берутся фотографии с CC BY 2.0 или CC BY-SA 2.0, рамки общих классов дополнительно сверяются между источниками. При ручном просмотре обнаружены рамки на логотипе Apple, изображениях и нарезанных плодах. Убраны просмотренные сомнительные кадры и сцены с более чем 30 рамками. [LVIS Fruits and Vegetables](https://huggingface.co/datasets/henningheyen/LVIS_Fruits_And_Vegetables) · [COCO](https://cocodataset.org/#termsofuse)
+- DFV16 содержит целые фрукты с рынка и смешанные сцены. Из официального train используются скачанные пары JPEG + TXT. Чистые лимонные негативы получают пустой TXT. [DFV16](https://zenodo.org/records/22783222)
+- Набор Johnatan VQ добавляет яблоки и апельсины, размеченные в Label Studio. Выгрузка закреплена ревизией `7d00aa4b6417858053e53d95f5685cc414c2b9ba`. [Набор и лицензия](https://huggingface.co/datasets/johnatanvq/fruits-dataset)
+
+| Добавленный источник | Кадры в train |
+|---|---:|
+| Pear640 | 59 |
+| LVIS с подтверждением COCO | 208 |
+| Johnatan VQ | 148 |
+| DFV16 | 712 |
+
+Расширенный пул содержит 3 963 фото, включая 689 фоновых. Рамок по классам `apple`, `banana`, `pear`, `orange` — 3 566, 1 688, 1 766 и 5 433 соответственно. Два val сохранены по прежним спискам фото. Манифест расширения можно передать в обучение через `--manifest supplemental_manifest.csv`. [Список кадров](../../data/manifests/supplemental_manifest.csv) · [Распределение](../../data/manifests/supplemental_stats.json)
+
+Перед запуском подготовьте кэш исходных архивов. `--download` позволяет получить Pear640 и метаданные COCO. Кэш LVIS доступен как отдельный [архив Kaggle](https://www.kaggle.com/datasets/henningheyen/lvis-fruits-and-vegetables-dataset). В локальном прогоне Zenodo успел отдать 714 полных пар DFV16, из них после дедупликации осталось 712. Использован `--dfv-cache-only`.
+
+```powershell
+python -m ml.expand_finetune --data-dir "путь к data" --download --lvis-zip "путь к kaggle-lvis.zip" --lvis-excluded data/manifests/lvis_excluded.txt --hf-revision 7d00aa4b6417858053e53d95f5685cc414c2b9ba --dfv-limit 1020 --dfv-cache-only
+```

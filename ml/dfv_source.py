@@ -97,9 +97,14 @@ def convert(root: Path, selected: list, download: bool) -> list[Frame]:
     return sorted(frames, key=lambda frame: frame.image.name)
 
 
-def load_dfv16(raw: Path, limit: int, per_class: int, seed: int, download: bool) -> list[Frame]:
+def load_dfv16(raw: Path, limit: int, per_class: int, seed: int, download: bool,
+               cached_only: bool = False) -> list[Frame]:
     root = raw / "dfv16"
     docs = root / "documentation.zip"
     if download:
         fetch(DOC_ZIP, docs)
-    return convert(root, select(docs, limit, per_class, seed), download)
+    selected = select(docs, limit, per_class, seed)
+    if cached_only:
+        selected = [item for item in selected if (root / "images" / item[0]).is_file()
+                    and (root / "labels" / Path(item[0]).with_suffix(".txt")).is_file()]
+    return convert(root, selected, download and not cached_only)

@@ -65,7 +65,8 @@ def main():
     excluded = {item["train_file"] for item in matches}
     if args.filtered_manifest:
         clean = [row for row in rows if row["subset"] != "train" or row["file"] not in excluded]
-        csv_write(args.filtered_manifest, MANIFEST, clean)
+        fields = tuple(rows[0]) if rows else MANIFEST
+        csv_write(args.filtered_manifest, fields, clean)
     print(f"Train: {len(train)}, val: {len(val)}, пар: {len(matches)}, кадров train в парах: {len(excluded)}")
 
 

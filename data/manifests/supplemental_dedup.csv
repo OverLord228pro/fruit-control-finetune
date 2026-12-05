@@ -1,0 +1,12 @@
+file,subset,matched_file,matched_subset,reason,distance
+public/raw/lvis-coco/images/000000013145.jpg,train,val_sets/val_oi/images/open_images_v7_3fbaf690465cb9.jpg,val_oi,pHash,0
+public/raw/lvis-coco/images/000000231393.jpg,train,merged/finetune_oi/images/open_images_v7_36757f86f7d54a.jpg,train,pHash,0
+public/raw/lvis-coco/images/000000396193.jpg,train,val_sets/val_oi/images/open_images_v7_db2ef19e7e9079.jpg,val_oi,pHash,0
+public/raw/lvis-coco/images/000000406743.jpg,train,merged/finetune_oi/images/open_images_v7_6b624fff84e738.jpg,train,pHash,0
+public/raw/lvis-coco/images/000000396608.jpg,train,merged/public/images/open_images_v7_d3071a31dd17aa.jpg,train,pHash,0
+public/raw/lvis-coco/images/000000419907.jpg,train,merged/public/images/lakshay_a725b248f4d959.jpg,train,pHash,4
+public/raw/lvis-coco/images/000000575754.jpg,train,merged/finetune_oi/images/open_images_v7_91db8ebcb8b144.jpg,train,pHash,0
+public/raw/lvis-coco/images/000000469145.jpg,train,merged/public/images/open_images_v7_463717c8cf2be1.jpg,train,pHash,0
+public/raw/lvis-coco/images/000000223598.jpg,train,merged/finetune_oi/images/open_images_v7_6b1faacec81b49.jpg,train,pHash,2
+public/raw/dfv16/images/B_MFV_2075_JPG.rf.da2fd7f7264e291fa47099231cf432f1.jpg,train,public/raw/dfv16/images/B_MFV_2073_JPG.rf.291fbd15ac5edff97cefa03c0479e720.jpg,train,pHash,6
+public/raw/dfv16/images/B_MFV_2829_JPG.rf.8c2c7ecfa10beee3f2fed9867ac0abf4.jpg,train,public/raw/dfv16/images/B_MFV_2828_JPG.rf.67da0a729c824e12f610136a6c048b3e.jpg,train,pHash,6

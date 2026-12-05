@@ -26,7 +26,8 @@ def citrus_negative(row):
 def row_kind(row):
     if not int(row["boxes"]):
         return "own_negative" if row["source"] == "own" else "public_negative"
-    if "+" in row["classes"] or row["negative_kind"]:
+    background = set(row["negative_kind"].split("+"))
+    if "+" in row["classes"] or background & (CITRUS | {"mixed", "grape", "kiwi", "cucumber", "tomato"}):
         return "mixed"
     return "positive"
 
@@ -106,7 +107,7 @@ def manifest_stats(data, rows):
 
 
 def assemble(data, base, extra, hard):
-    protected = [row for row in base if row["subset"] in VAL_SETS]
+    protected = [row for row in base if row["subset"] in (*VAL_SETS, "val_hard")]
     train = [row for row in base if row["subset"] == "train"]
     old_frames = [Frame((data / row["file"]).resolve(), [], row["source"], row["license"], row["subset"])
                   for row in protected + train]
@@ -124,7 +125,9 @@ def assemble(data, base, extra, hard):
         negative = not frame.boxes and bool(CITRUS & set(frame.negative_kind.split("+")))
         if train_frame and negative and negatives >= orange_images:
             continue
-        destination = "merged/finetune_oi" if train_frame else "val_sets/val_hard"
+        destination = ("merged/finetune_oi" if frame.source == "open_images_v7" else f"merged/{frame.source}")
+        if not train_frame:
+            destination = "val_sets/val_hard"
         rows.append(add_frame(data, data / destination, frame))
         if train_frame:
             orange_images += CLASS_IDS["orange"] in frame.classes
