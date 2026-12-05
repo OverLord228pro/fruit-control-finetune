@@ -1,0 +1,110 @@
+// Обрабатывает новую поставку от выбора снимка до записи результата.
+// Во время запроса ввод блокируется, чтобы фото и накладная не разошлись.
+import { useEffect, useState } from "react";
+import Comparison from "./Comparison";
+import Invoice from "./Invoice";
+import Photo from "./Photo";
+import { postImage, postJson } from "./api";
+import { EMPTY_INVOICE } from "./fruit";
+
+export default function Workspace({ openScene }) {
+  const [image, setImage] = useState(null);
+  const [url, setUrl] = useState("");
+  const [mode, setMode] = useState("text");
+  const [text, setText] = useState("");
+  const [manual, setManual] = useState(EMPTY_INVOICE);
+  const [note, setNote] = useState("");
+  const [result, setResult] = useState(null);
+  const [busy, setBusy] = useState("");
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    if (!image) return;
+    const preview = URL.createObjectURL(image);
+    setUrl(preview);
+    return () => URL.revokeObjectURL(preview);
+  }, [image]);
+
+  function update(setter, value) {
+    setter(value);
+    setResult(null);
+    setError("");
+  }
+
+  async function analyze(event) {
+    event.preventDefault();
+    if (!image || busy) return;
+    setError("");
+    setResult(null);
+    setBusy("Проверяем фото…");
+    try {
+      const expected = mode === "text" ? await postJson("/api/parse", { text })
+        : Object.fromEntries(Object.entries(manual).map(([key, value]) => [key, Number(value || 0)]));
+      if (Object.values(expected).some((n) => !Number.isSafeInteger(n) || n < 0)) {
+        throw new Error("Укажите целые неотрицательные количества");
+      }
+      const detection = await postImage("/api/detect", image);
+      const rows = await postJson("/api/compare", { expected, detection });
+      setResult({ expected, detection, rows });
+    } catch (problem) {
+      setError(problem.message);
+    } finally {
+      setBusy("");
+    }
+  }
+
+  async function save() {
+    if (!result || busy) return;
+    setBusy("Сохраняем…");
+    setError("");
+    try {
+      const saved = await postImage("/api/scenes", image, {
+        result: JSON.stringify(result.detection), expected: JSON.stringify(result.expected), note,
+      });
+      openScene(saved.id);
+    } catch (problem) {
+      setError(problem.message);
+    } finally {
+      setBusy("");
+    }
+  }
+
+  return (
+    <>
+      <header className="page-title"><h1>Новая приёмка</h1>
+        <p>Загрузите фото поставки и сверьте фрукты с накладной.</p></header>
+      <form className="workspace" onSubmit={analyze}>
+        <section className="panel">
+          <div className="panel-heading"><h2>Фото поставки</h2>
+            <label className="button secondary upload">{image ? "Заменить фото" : "Выбрать фото"}
+              <input type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png" disabled={!!busy}
+                aria-label={image ? "Заменить фото" : "Выбрать фото"}
+                onChange={(e) => e.target.files[0] && update(setImage, e.target.files[0])} />
+            </label>
+          </div>
+          {url ? <Photo url={url} detection={result?.detection} />
+            : <div className="empty-photo">Загрузите JPEG или PNG</div>}
+          {image && <p className="file-name">{image.name}</p>}
+          {result?.detection.model === "stage1" && <p className="hint">Демонстрационная модель, обученная на открытых данных.</p>}
+        </section>
+        <section className="panel invoice-panel">
+          <Invoice {...{ mode, text, manual }} disabled={!!busy}
+            setMode={(v) => update(setMode, v)} setText={(v) => update(setText, v)}
+            setManual={(v) => update(setManual, v)} />
+          <label className="field">Примечание
+            <textarea rows={2} maxLength={1000} value={note} disabled={!!busy}
+              onChange={(e) => setNote(e.target.value)} placeholder="Необязательно" />
+          </label>
+          <button type="submit" className="button primary" disabled={!image || !!busy}>
+            {busy || "Проверить поставку"}
+          </button>
+          {error && <p className="hint error" role="alert">{error}</p>}
+        </section>
+      </form>
+      {result && <div className="panel result-panel">
+        <Comparison rows={result.rows} />
+        <button className="button primary save" disabled={!!busy} onClick={save}>Сохранить в историю</button>
+      </div>}
+    </>
+  );
+}

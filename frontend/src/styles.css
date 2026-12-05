@@ -1,0 +1,60 @@
+/* Задаёт базовую типографику, поля и кнопки.
+   Цвета статусов сохраняют читаемость на светлом фоне. */
+:root {
+  font: 16px/1.5 system-ui, sans-serif;
+  color: #1d2b24;
+  background: #f3f5ee;
+  --primary: #205a45;
+  --border: #dce5d8;
+  --muted: #526457;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, p, figure { margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.12; letter-spacing: -.05em; }
+h2 { font-size: 1.15rem; line-height: 1.25; }
+button, textarea, input { font: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid #495fb8; outline-offset: 3px; }
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: .65rem;
+  padding: .6rem .9rem;
+  min-height: 42px;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+}
+.primary { background: var(--primary); color: #fff; }
+.primary:hover { background: #174433; }
+.secondary { background: #f6f8f3; color: var(--primary); border-color: var(--border); }
+.secondary:hover { background: #e6eee2; }
+button:disabled, .upload:has(input:disabled) { opacity: .58; cursor: default; }
+.field { display: grid; gap: .3rem; font-size: .9rem; font-weight: 650; }
+textarea, input[type="number"] {
+  width: 100%;
+  border: 1px solid #c9d6cb;
+  border-radius: .6rem;
+  padding: .65rem;
+  background: #fbfcfa;
+  color: inherit;
+  font-weight: 400;
+}
+textarea { resize: vertical; }
+.segment { display: inline-flex; gap: .15rem; background: #eef2ea; padding: .25rem; border-radius: .65rem; margin: .7rem 0 1rem; }
+.segment button {
+  border: 1px solid transparent;
+  border-radius: .45rem;
+  color: var(--muted);
+  background: transparent;
+  padding: .35rem .7rem;
+}
+.segment button[aria-pressed="true"] { background: #fff; color: var(--primary); border-color: var(--border); font-weight: 650; }
+.hint { color: var(--muted); font-size: .9rem; }
+.warning { margin-top: .8rem; background: #fff2cc; color: #563a00; padding: .65rem .8rem; border-radius: .5rem; }
+.error { color: #9c2528; }
+.ok { color: var(--primary); }
+.review { color: #774d00; }

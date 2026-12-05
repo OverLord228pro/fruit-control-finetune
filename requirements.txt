@@ -1,0 +1,16 @@
+# Точные версии зависимостей API, обучения и тестов.
+# Установка из корня: python -m pip install -r requirements.txt
+fastapi==0.165.1
+# FastAPI 0.165.1 использует API журналов OpenTelemetry до изменения в 1.46.
+opentelemetry-api==1.45.3
+uvicorn==0.55.0
+python-multipart==0.0.34
+pydantic==2.14.4
+Pillow==13.0.0
+ImageHash==4.3.2
+ultralytics==8.4.227
+torch==2.15.0
+torchvision==0.29.2
+PyYAML==6.0.4
+pytest==9.2.0
+httpx2==2.18.0

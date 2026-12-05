@@ -1,0 +1,10 @@
+# Зависимости подготовки и проверки датасетов.
+# Установка в отдельное окружение, чтобы отделить FiftyOne и его OpenCV от YOLO.
+fiftyone==1.22.1
+ImageHash==4.3.2
+kaggle==2.2.5
+Pillow==13.0.0
+PyYAML==6.0.4
+requests==2.34.2
+urllib3==2.8.0
+remotezip==0.12.6

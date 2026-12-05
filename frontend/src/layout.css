@@ -1,0 +1,50 @@
+/* Раскладывает приёмку и историю на широком и узком экране.
+   Рамки позиционируются относительно фото без дополнительных библиотек. */
+.appbar { background: #fff; border-bottom: 1px solid var(--border); }
+.appbar-inner, main { width: min(1120px, calc(100% - 2rem)); margin: auto; }
+.appbar-inner { min-height: 66px; display: flex; justify-content: space-between; align-items: center; gap: .6rem; }
+.brand { display: inline-flex; align-items: center; gap: .6rem; font-size: 1.02rem; font-weight: 750; }
+.fruit-mark { position: relative; width: 18px; height: 18px; border-radius: 48% 48% 44% 44%; background: #ce7628; flex: none; }
+.fruit-mark::before { content: ""; position: absolute; background: var(--primary); width: 9px; height: 5px; border-radius: 0 80%; top: -3px; left: 8px; transform: rotate(-35deg); }
+nav { display: flex; gap: .3rem; }
+nav button { border: 0; border-radius: .45rem; color: var(--muted); background: transparent; padding: .45rem .7rem; }
+nav button[aria-current] { color: var(--primary); background: #e7f0e5; font-weight: 700; }
+main { padding: clamp(1.3rem, 4vw, 3rem) 0 3rem; }
+.page-title { margin-bottom: 1.25rem; }
+.page-title p { margin-top: .3rem; color: var(--muted); }
+.workspace { display: grid; grid-template-columns: minmax(0, 1.37fr) minmax(0, 1fr); align-items: start; gap: 1rem; }
+.panel { background: #fff; border: 1px solid var(--border); border-radius: 1rem; padding: 1.1rem; min-width: 0; }
+.panel-heading, .actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .55rem; }
+.panel-heading { margin-bottom: .85rem; }
+.invoice-panel { display: grid; gap: 1rem; }
+.invoice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.empty-photo { display: grid; place-items: center; min-height: 250px; border: 1px dashed #b6c8bc; border-radius: .65rem; color: var(--muted); background: #f7faf6; }
+.upload { position: relative; }
+.upload:focus-within { outline: 3px solid #495fb8; outline-offset: 3px; }
+.upload input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: inherit; }
+.photo { position: relative; border-radius: .55rem; overflow: hidden; background: #f4f6f2; }
+.photo img { display: block; width: 100%; height: auto; }
+.box { position: absolute; border: 2px solid #30dc88; color: #14251b; }
+.box-label { position: absolute; top: 0; left: 0; background: #30dc88; font-size: clamp(.52rem, 1.5vw, .75rem); font-weight: 700; padding: 0 .25em; white-space: nowrap; }
+.box.uncertain { border-color: #ffd452; }
+.uncertain .box-label { background: #ffd452; }
+.file-name, .note { margin-top: .55rem; color: var(--muted); overflow-wrap: anywhere; }
+.result-panel { margin-top: 1rem; }
+.save, .comparison + .actions { margin-top: 1rem; }
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; margin-top: .6rem; font-size: .9rem; }
+th, td { padding: .55rem .4rem; border-bottom: 1px solid #e8eee6; text-align: left; }
+thead { color: var(--muted); }
+.records { padding: 0; list-style: none; margin: 0; }
+.records li { display: flex; align-items: center; gap: .7rem; border-top: 1px solid var(--border); padding: .55rem 0; }
+.records input { accent-color: var(--primary); width: 18px; height: 18px; }
+.record { flex: 1; display: flex; min-width: 0; align-items: center; gap: .7rem; border: 0; border-radius: .6rem; color: inherit; background: #f6f8f3; padding: .5rem; text-align: left; }
+.record:hover { background: #e7f0e5; }
+.record img { width: 58px; height: 44px; object-fit: cover; border-radius: .35rem; }
+.record-note { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.back { margin-bottom: 1rem; }
+@media (max-width: 760px) {
+  .workspace { grid-template-columns: 1fr; }
+  .appbar-inner { flex-wrap: wrap; padding: .6rem 0; }
+  .empty-photo { min-height: 160px; }
+}
