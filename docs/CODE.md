@@ -69,6 +69,15 @@
 
 Запуск `python -m ml.curate_finetune --data-dir "путь к data" --output "путь к data/manifests/curated_manifest.csv"`. При ошибке о проверочной части возьмите манифест B и список контроля из той же версии репозитория.
 
+### `ml/fresno_orange.py`
+
+- `digest(path, algorithm)` считает контрольную сумму файла. `members_by_name(archive, suffix)` индексирует записи ZIP по именам и проверяет их уникальность.
+- `fruit_boxes(text)` превращает контуры Fresno и готовые прямоугольники в строки YOLO класса `3 orange`. `sample_id(name)` находит номер образца в имени смартфонного снимка.
+- `source_frames(raw, download)` читает фото, разметку и контрольные суммы Zenodo. Для каждого смартфонного снимка возвращает `Frame` с рамками и ссылкой на источник.
+- `filter_repeats(data, frames, comparison_rows)` сверяет новые кадры с прежними по pHash и с новыми ракурсами того же образца. Возвращает оставшиеся кадры и причины исключений. `publish(data, base, unique, excluded, rejected)` применяет результаты ручной проверки, пишет пары фото/TXT и дополняет `curated_manifest.csv`. `main()` сохраняет результаты под именем `fresno_phone_*`.
+
+Запуск `python -m ml.fresno_orange --data-dir "путь к data" --download`. При несовпадении суммы скачайте нужный файл версии `23199294` заново. Для повтора с готовыми архивами флаг `--download` можно опустить.
+
 ## Обучение и оценка
 
 ### `ml/finetune.py`
