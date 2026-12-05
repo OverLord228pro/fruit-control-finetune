@@ -70,3 +70,20 @@ python -m ml.expand_finetune --data-dir "путь к data" --download --lvis-zip
 ```powershell
 python -m ml.expand_finetune --data-dir "путь к data" --base-manifest supplemental_manifest.csv --output-name retail --download --orchard-limit 150 --packeat-review data/manifests/packeat_review.json
 ```
+
+## Контроль разметки апельсинов
+
+Просмотрены 384 кадра train, у которых по манифесту есть рамки `orange`. Включены 20 случайных кадров из каждого из шести источников и все остальные доступные кадры этого класса из `lakshay`, `mbkinaci` и `lvis_coco` за вычетом внутреннего контроля. В 141 кадре нашлись явные нарушения протокола. Результат относится к этой выборке.
+
+| Причина исключения | Кадры |
+|---|---:|
+| Долька, срез или плод без кожуры | 69 |
+| Рисунок или упаковка | 29 |
+| Общая рамка, пропущенная рамка или дубль | 28 |
+| Рамка на другом объекте | 15 |
+
+Исключения применяются к отдельному манифесту `curated_manifest.csv`. В нём 4 083 тренировочных кадра, из них 714 фоновых. Рамок по классам `apple`, `banana`, `pear`, `orange` — 5 614, 1 746, 1 818 и 4 980. Соотношение фоновых цитрусов к фотографиям с апельсинами 689/912. Оба val и 159 кадров внутреннего контроля сохранены. [Исключения и причины](../../data/manifests/citrus_excluded.csv) · [Манифест](../../data/manifests/curated_manifest.csv) · [Проверка](data_checks_curated.md)
+
+```powershell
+python -m ml.curate_finetune --data-dir "путь к data" --output "путь к data/manifests/curated_manifest.csv"
+```

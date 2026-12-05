@@ -62,7 +62,7 @@ def restore_open_images(data, rows, split, download):
     sources = images(root, split, sorted(ids), download)
     for row in rows:
         photo = Path(row["original_file"]).stem
-        boxes, _ = tagged(candidates[photo])
+        boxes, _ = tagged(candidates.get(photo, []))
         store_pair(data, row, sources[photo], boxes)
 
 

@@ -37,13 +37,11 @@ def inspect(data: Path, rows: list[dict]) -> tuple[list[tuple], list[str]]:
     own_val = [row for row in own if row["subset"] == "val_own"]
     val = [row for row in available if row["subset"] in VAL_SETS]
     hard = [row for row in available if row["subset"] == "val_hard"]
-    primary = [row for row in val if row["subset"] == "val_oi"]
     counts("Собственная съёмка", own, (200, 40, 60))
     positives = sum(bool(int(row["boxes"])) for row in own)
     add("Собственная съёмка, фото с фруктами", "160", positives, positives >= 160)
     counts("Own train", own_train, (150, 30, 40))
     counts("Own val", own_val, (50, 10, 15))
-    counts("Open Images validation, основная часть", primary, (150, 0, 50))
     counts("Объединённый val", val, (150, 0, 50))
     ratio = sum(not int(row["boxes"]) for row in val) / len(val) if val else 0
     add("Объединённый val, размер", "150–250", len(val), 150 <= len(val) <= 250)
@@ -72,6 +70,8 @@ def inspect(data: Path, rows: list[dict]) -> tuple[list[tuple], list[str]]:
     notes.extend(f"Пересечение — {a}, {b}" for a, b in leaks[:15])
     for subset, amount in sorted(Counter(row["subset"] for row in val).items()):
         notes.append(f"{subset} — {amount} фото")
+    if hard:
+        notes.append(f"val_hard — {len(hard)} фото, отдельно от основного val")
     return checks, notes
 
 

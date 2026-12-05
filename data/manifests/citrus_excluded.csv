@@ -1,0 +1,142 @@
+file,reason
+merged/finetune_oi/images/open_images_v7_1012c9884409ce.jpg,"размечена долька, срез или плод без кожуры"
+merged/finetune_oi/images/open_images_v7_3c4b60f9ea8de5.jpg,"размечена долька, срез или плод без кожуры"
+merged/finetune_oi/images/open_images_v7_57c53fcb266c66.jpg,размечен рисунок или упаковка
+merged/finetune_oi/images/open_images_v7_c362887aa602ad.jpg,рамка относится к другому объекту
+merged/finetune_oi/images/open_images_v7_de9f3614dd079b.jpg,размечен рисунок или упаковка
+merged/finetune_oi/images/open_images_v7_fbf9b2e02b9a4a.jpg,"есть общие рамки, явные пропуски или дубли рамок"
+merged/lvis_coco/images/lvis_coco_010ce3fdfa13b7.jpg,"размечена долька, срез или плод без кожуры"
+merged/lvis_coco/images/lvis_coco_069ca81bcf9ce4.jpg,рамка относится к другому объекту
+merged/lvis_coco/images/lvis_coco_07649d26865bae.jpg,"размечена долька, срез или плод без кожуры"
+merged/lvis_coco/images/lvis_coco_0da43f671a5d31.jpg,"размечена долька, срез или плод без кожуры"
+merged/lvis_coco/images/lvis_coco_11f7a5dbe3b8f6.jpg,"размечена долька, срез или плод без кожуры"
+merged/lvis_coco/images/lvis_coco_246e88d48df89a.jpg,рамка относится к другому объекту
+merged/lvis_coco/images/lvis_coco_2bfb11c10cd815.jpg,"размечена долька, срез или плод без кожуры"
+merged/lvis_coco/images/lvis_coco_2ca062b87c1207.jpg,"размечена долька, срез или плод без кожуры"
+merged/lvis_coco/images/lvis_coco_30bc62cf62907c.jpg,"размечена долька, срез или плод без кожуры"
+merged/lvis_coco/images/lvis_coco_34600a7151c71b.jpg,рамка относится к другому объекту
+merged/lvis_coco/images/lvis_coco_38ae4ef402541a.jpg,рамка относится к другому объекту
+merged/lvis_coco/images/lvis_coco_5e1eeb07d39b79.jpg,рамка относится к другому объекту
+merged/lvis_coco/images/lvis_coco_6339a9847ec00c.jpg,размечен рисунок или упаковка
+merged/lvis_coco/images/lvis_coco_64ad21d1a3c49f.jpg,"размечена долька, срез или плод без кожуры"
+merged/lvis_coco/images/lvis_coco_65c34e684e7cf5.jpg,"размечена долька, срез или плод без кожуры"
+merged/lvis_coco/images/lvis_coco_6981e578777895.jpg,"размечена долька, срез или плод без кожуры"
+merged/lvis_coco/images/lvis_coco_729ee02a6500f9.jpg,рамка относится к другому объекту
+merged/lvis_coco/images/lvis_coco_921dccb3e158b9.jpg,"размечена долька, срез или плод без кожуры"
+merged/lvis_coco/images/lvis_coco_96c301fca79535.jpg,"размечена долька, срез или плод без кожуры"
+merged/lvis_coco/images/lvis_coco_9c3bfab0cd7695.jpg,рамка относится к другому объекту
+merged/lvis_coco/images/lvis_coco_a36172b85c553c.jpg,"размечена долька, срез или плод без кожуры"
+merged/lvis_coco/images/lvis_coco_bd4a2de0340df3.jpg,"размечена долька, срез или плод без кожуры"
+merged/lvis_coco/images/lvis_coco_d4f6a6e08b5252.jpg,размечен рисунок или упаковка
+merged/lvis_coco/images/lvis_coco_e8b15bb7538e5a.jpg,"размечена долька, срез или плод без кожуры"
+merged/lvis_coco/images/lvis_coco_ef392253dcc096.jpg,"размечена долька, срез или плод без кожуры"
+merged/lvis_coco/images/lvis_coco_efb98de5c83590.jpg,"размечена долька, срез или плод без кожуры"
+merged/public/images/lakshay_03d22207a3af90.jpg,"размечена долька, срез или плод без кожуры"
+merged/public/images/lakshay_03ecb65f0cfe66.jpg,размечен рисунок или упаковка
+merged/public/images/lakshay_042e3311ffc250.jpg,размечен рисунок или упаковка
+merged/public/images/lakshay_04ab1bf5f25361.jpg,размечен рисунок или упаковка
+merged/public/images/lakshay_06dc52d75fb401.jpg,"есть общие рамки, явные пропуски или дубли рамок"
+merged/public/images/lakshay_08a66240b1238d.jpg,"размечена долька, срез или плод без кожуры"
+merged/public/images/lakshay_0ec181ac0ef230.jpg,"размечена долька, срез или плод без кожуры"
+merged/public/images/lakshay_0ec763added62f.jpg,размечен рисунок или упаковка
+merged/public/images/lakshay_0ef89fff7041a1.jpg,рамка относится к другому объекту
+merged/public/images/lakshay_1260b0a6bb97e4.jpg,"размечена долька, срез или плод без кожуры"
+merged/public/images/lakshay_133ce781420f81.jpg,"размечена долька, срез или плод без кожуры"
+merged/public/images/lakshay_180cedafed4c04.jpg,"есть общие рамки, явные пропуски или дубли рамок"
+merged/public/images/lakshay_1fa953595cfcdd.jpg,размечен рисунок или упаковка
+merged/public/images/lakshay_22fbfdb318ff6b.jpg,"размечена долька, срез или плод без кожуры"
+merged/public/images/lakshay_2610918036e3d7.jpg,"размечена долька, срез или плод без кожуры"
+merged/public/images/lakshay_2bfad9070decb0.jpg,"размечена долька, срез или плод без кожуры"
+merged/public/images/lakshay_2eb533cc5eaa0a.jpg,"размечена долька, срез или плод без кожуры"
+merged/public/images/lakshay_30dff78cc0970c.jpg,"размечена долька, срез или плод без кожуры"
+merged/public/images/lakshay_36f008d60c53b1.jpg,"есть общие рамки, явные пропуски или дубли рамок"
+merged/public/images/lakshay_3958c27ad619ea.jpg,"размечена долька, срез или плод без кожуры"
+merged/public/images/lakshay_3bfb1ec2dc3ff7.jpg,"размечена долька, срез или плод без кожуры"
+merged/public/images/lakshay_3c0b769cd9ae87.jpg,"есть общие рамки, явные пропуски или дубли рамок"
+merged/public/images/lakshay_3d3870f5b2a834.jpg,"есть общие рамки, явные пропуски или дубли рамок"
+merged/public/images/lakshay_3ffaedf75d713e.jpg,"есть общие рамки, явные пропуски или дубли рамок"
+merged/public/images/lakshay_40479506fb9c33.jpg,"есть общие рамки, явные пропуски или дубли рамок"
+merged/public/images/lakshay_42f1342cb54a8f.jpg,"размечена долька, срез или плод без кожуры"
+merged/public/images/lakshay_46264b3c10dd30.jpg,"есть общие рамки, явные пропуски или дубли рамок"
+merged/public/images/lakshay_470f14400519cc.jpg,размечен рисунок или упаковка
+merged/public/images/lakshay_4a26e29ecbd345.jpg,"размечена долька, срез или плод без кожуры"
+merged/public/images/lakshay_4afa9e30a71faf.jpg,рамка относится к другому объекту
+merged/public/images/lakshay_4bdf9482eb8391.jpg,рамка относится к другому объекту
+merged/public/images/lakshay_4d8ba4bb6ddbb1.jpg,"размечена долька, срез или плод без кожуры"
+merged/public/images/lakshay_4dbbb07e7cec7d.jpg,рамка относится к другому объекту
+merged/public/images/lakshay_4ec8510095de1d.jpg,"есть общие рамки, явные пропуски или дубли рамок"
+merged/public/images/lakshay_515d2c046ce9b9.jpg,"размечена долька, срез или плод без кожуры"
+merged/public/images/lakshay_52710cc078c1f9.jpg,"размечена долька, срез или плод без кожуры"
+merged/public/images/lakshay_53a3b91817f72f.jpg,"есть общие рамки, явные пропуски или дубли рамок"
+merged/public/images/lakshay_54b2586f714107.jpg,"размечена долька, срез или плод без кожуры"
+merged/public/images/lakshay_54e31c21875442.jpg,размечен рисунок или упаковка
+merged/public/images/lakshay_56af432ab92a8b.jpg,"размечена долька, срез или плод без кожуры"
+merged/public/images/lakshay_571f09eca80fbc.jpg,"размечена долька, срез или плод без кожуры"
+merged/public/images/lakshay_60b8482cd07dbd.jpg,"размечена долька, срез или плод без кожуры"
+merged/public/images/lakshay_60f2a226e61216.jpg,размечен рисунок или упаковка
+merged/public/images/lakshay_61e7730f3ed2b9.jpg,размечен рисунок или упаковка
+merged/public/images/lakshay_6f882912a14ddd.jpg,рамка относится к другому объекту
+merged/public/images/lakshay_73ac387221ce43.jpg,"размечена долька, срез или плод без кожуры"
+merged/public/images/lakshay_77454444ecf645.jpg,"есть общие рамки, явные пропуски или дубли рамок"
+merged/public/images/lakshay_7797825f48043f.jpg,"размечена долька, срез или плод без кожуры"
+merged/public/images/lakshay_7dfd4189418143.jpg,"размечена долька, срез или плод без кожуры"
+merged/public/images/lakshay_7f65f3001282d3.jpg,"размечена долька, срез или плод без кожуры"
+merged/public/images/lakshay_822ea5e40391f5.jpg,размечен рисунок или упаковка
+merged/public/images/lakshay_82d970f4c81a3f.jpg,"размечена долька, срез или плод без кожуры"
+merged/public/images/lakshay_8336e95b411edf.jpg,рамка относится к другому объекту
+merged/public/images/lakshay_845857733dfe79.jpg,"размечена долька, срез или плод без кожуры"
+merged/public/images/lakshay_860e71389220b4.jpg,"размечена долька, срез или плод без кожуры"
+merged/public/images/lakshay_88e8e43dd05328.jpg,размечен рисунок или упаковка
+merged/public/images/lakshay_8d4abf50ede690.jpg,"размечена долька, срез или плод без кожуры"
+merged/public/images/lakshay_8e588d4adfb880.jpg,рамка относится к другому объекту
+merged/public/images/lakshay_92291d1cfe5180.jpg,"есть общие рамки, явные пропуски или дубли рамок"
+merged/public/images/lakshay_95da682262f5f3.jpg,"размечена долька, срез или плод без кожуры"
+merged/public/images/lakshay_97ce5913408345.jpg,"размечена долька, срез или плод без кожуры"
+merged/public/images/lakshay_9fca98090b2882.jpg,"есть общие рамки, явные пропуски или дубли рамок"
+merged/public/images/lakshay_9ff71a1eb330a6.jpg,размечен рисунок или упаковка
+merged/public/images/lakshay_aa2e6ed6f7f6a2.jpg,"есть общие рамки, явные пропуски или дубли рамок"
+merged/public/images/lakshay_ac3b494193fd4a.jpg,"размечена долька, срез или плод без кожуры"
+merged/public/images/lakshay_ad0749b61fb2c5.jpg,"есть общие рамки, явные пропуски или дубли рамок"
+merged/public/images/lakshay_b16d6adaec74c9.jpg,"размечена долька, срез или плод без кожуры"
+merged/public/images/lakshay_b280cb31922a2a.jpg,"размечена долька, срез или плод без кожуры"
+merged/public/images/lakshay_b59c99c03be04b.jpg,"размечена долька, срез или плод без кожуры"
+merged/public/images/lakshay_bcbf27c398a146.jpg,"размечена долька, срез или плод без кожуры"
+merged/public/images/lakshay_c07731b1ca1594.jpg,"размечена долька, срез или плод без кожуры"
+merged/public/images/lakshay_c1aef3a2988e3a.jpg,"размечена долька, срез или плод без кожуры"
+merged/public/images/lakshay_c2d0590c63f820.jpg,"размечена долька, срез или плод без кожуры"
+merged/public/images/lakshay_c49625c2b6bc3a.jpg,размечен рисунок или упаковка
+merged/public/images/lakshay_c4ff51b8344374.jpg,"размечена долька, срез или плод без кожуры"
+merged/public/images/lakshay_c66aef0b71ecd6.jpg,"размечена долька, срез или плод без кожуры"
+merged/public/images/lakshay_c8910cd3599bf4.jpg,"размечена долька, срез или плод без кожуры"
+merged/public/images/lakshay_cb1b5f41be36ff.jpg,"есть общие рамки, явные пропуски или дубли рамок"
+merged/public/images/lakshay_cef7ac2aa66c6e.jpg,"размечена долька, срез или плод без кожуры"
+merged/public/images/lakshay_d1cf9289c145db.jpg,"есть общие рамки, явные пропуски или дубли рамок"
+merged/public/images/lakshay_d28eed691399e7.jpg,"есть общие рамки, явные пропуски или дубли рамок"
+merged/public/images/lakshay_d97e8db2ef6e98.jpg,"размечена долька, срез или плод без кожуры"
+merged/public/images/lakshay_e04f748a90ffd3.jpg,размечен рисунок или упаковка
+merged/public/images/lakshay_e549277710084a.jpg,размечен рисунок или упаковка
+merged/public/images/lakshay_e67926a082c7b8.jpg,"есть общие рамки, явные пропуски или дубли рамок"
+merged/public/images/lakshay_e8c8b15b8cc135.jpg,размечен рисунок или упаковка
+merged/public/images/lakshay_eefde7db9d1be2.jpg,"размечена долька, срез или плод без кожуры"
+merged/public/images/lakshay_fb4cba4fcd3a8f.jpg,"размечена долька, срез или плод без кожуры"
+merged/public/images/mbkinaci_036e2339ba26c9.jpg,"размечена долька, срез или плод без кожуры"
+merged/public/images/mbkinaci_07783d6627746b.jpg,"есть общие рамки, явные пропуски или дубли рамок"
+merged/public/images/mbkinaci_0b4b8b0a822a13.jpg,размечен рисунок или упаковка
+merged/public/images/mbkinaci_0d13ec2fedc58e.jpg,размечен рисунок или упаковка
+merged/public/images/mbkinaci_0e9ec4d9d40e0e.jpg,размечен рисунок или упаковка
+merged/public/images/mbkinaci_22ab1156c8ce9f.jpg,"есть общие рамки, явные пропуски или дубли рамок"
+merged/public/images/mbkinaci_2a5510c5755dfd.jpg,"есть общие рамки, явные пропуски или дубли рамок"
+merged/public/images/mbkinaci_2af37d5d6f6970.jpg,"есть общие рамки, явные пропуски или дубли рамок"
+merged/public/images/mbkinaci_818a682e9122c9.jpg,"есть общие рамки, явные пропуски или дубли рамок"
+merged/public/images/mbkinaci_998c356cb2e3b0.jpg,размечен рисунок или упаковка
+merged/public/images/mbkinaci_ac4472032008a8.jpg,размечен рисунок или упаковка
+merged/public/images/mbkinaci_af20b1c0b0e447.jpg,размечен рисунок или упаковка
+merged/public/images/mbkinaci_bc2971e9bc4a84.jpg,"есть общие рамки, явные пропуски или дубли рамок"
+merged/public/images/mbkinaci_c30e40cec7daee.jpg,размечен рисунок или упаковка
+merged/public/images/mbkinaci_cd43908217b7eb.jpg,"размечена долька, срез или плод без кожуры"
+merged/public/images/mbkinaci_fee248e794ab10.jpg,размечен рисунок или упаковка
+merged/public/images/open_images_v7_2bce260e15eea2.jpg,"есть общие рамки, явные пропуски или дубли рамок"
+merged/public/images/open_images_v7_3b9843853bf3a6.jpg,"размечена долька, срез или плод без кожуры"
+merged/public/images/open_images_v7_518c650ff0a666.jpg,"есть общие рамки, явные пропуски или дубли рамок"
+merged/public/images/open_images_v7_71ef9beba351a9.jpg,размечен рисунок или упаковка
+merged/public/images/open_images_v7_7592e85e2bd6f8.jpg,"размечена долька, срез или плод без кожуры"
