@@ -27,11 +27,23 @@ main { padding: clamp(1.3rem, 4vw, 3rem) 0 3rem; }
 .box { position: absolute; border: 2px solid #30dc88; color: #14251b; }
 .box-label { position: absolute; top: 0; left: 0; background: #30dc88; font-size: clamp(.52rem, 1.5vw, .75rem); font-weight: 700; padding: 0 .25em; white-space: nowrap; }
 .box.uncertain { border-color: #ffd452; }
+.box.box-muted { opacity: .20; }
+.box.box-emphasis { border-width: 3px; z-index: 1; box-shadow: 0 0 0 2px #33250b; }
 .uncertain .box-label { background: #ffd452; }
 .file-name, .note { margin-top: .55rem; color: var(--muted); overflow-wrap: anywhere; }
 .result-panel { margin-top: 1rem; }
 .save, .comparison + .actions { margin-top: 1rem; }
 .table-scroll { overflow-x: auto; }
+.review-link {
+  display: block;
+  margin-top: .35rem;
+  padding: .2rem 0;
+  border: 0;
+  background: transparent;
+  color: #29553c;
+  text-decoration: underline;
+  cursor: pointer;
+}
 table { width: 100%; border-collapse: collapse; margin-top: .6rem; font-size: .9rem; }
 th, td { padding: .55rem .4rem; border-bottom: 1px solid #e8eee6; text-align: left; }
 thead { color: var(--muted); }

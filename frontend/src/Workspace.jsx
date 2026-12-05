@@ -1,6 +1,6 @@
 // Обрабатывает новую поставку от выбора снимка до записи результата.
 // Во время запроса ввод блокируется, чтобы фото и накладная не разошлись.
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Comparison from "./Comparison";
 import Invoice from "./Invoice";
 import Photo from "./Photo";
@@ -15,8 +15,10 @@ export default function Workspace({ openScene }) {
   const [manual, setManual] = useState(EMPTY_INVOICE);
   const [note, setNote] = useState("");
   const [result, setResult] = useState(null);
+  const [focusedClass, setFocusedClass] = useState(null);
   const [busy, setBusy] = useState("");
   const [error, setError] = useState("");
+  const photoPanel = useRef(null);
 
   useEffect(() => {
     if (!image) return;
@@ -28,6 +30,7 @@ export default function Workspace({ openScene }) {
   function update(setter, value) {
     setter(value);
     setResult(null);
+    setFocusedClass(null);
     setError("");
   }
 
@@ -36,6 +39,7 @@ export default function Workspace({ openScene }) {
     if (!image || busy) return;
     setError("");
     setResult(null);
+    setFocusedClass(null);
     setBusy("Проверяем фото…");
     try {
       const expected = mode === "text" ? await postJson("/api/parse", { text })
@@ -51,6 +55,12 @@ export default function Workspace({ openScene }) {
     } finally {
       setBusy("");
     }
+  }
+
+  function focusReview(className) {
+    const next = className === focusedClass ? null : className;
+    setFocusedClass(next);
+    if (next) photoPanel.current?.scrollIntoView({ block: "nearest" });
   }
 
   async function save() {
@@ -74,7 +84,7 @@ export default function Workspace({ openScene }) {
       <header className="page-title"><h1>Новая приёмка</h1>
         <p>Загрузите фото поставки и сверьте фрукты с накладной.</p></header>
       <form className="workspace" onSubmit={analyze}>
-        <section className="panel">
+        <section className="panel" id="review-photo" ref={photoPanel}>
           <div className="panel-heading"><h2>Фото поставки</h2>
             <label className="button secondary upload">{image ? "Заменить фото" : "Выбрать фото"}
               <input type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png" disabled={!!busy}
@@ -82,7 +92,7 @@ export default function Workspace({ openScene }) {
                 onChange={(e) => e.target.files[0] && update(setImage, e.target.files[0])} />
             </label>
           </div>
-          {url ? <Photo url={url} detection={result?.detection} />
+          {url ? <Photo url={url} detection={result?.detection} focusedClass={focusedClass} />
             : <div className="empty-photo">Загрузите JPEG или PNG</div>}
           {image && <p className="file-name">{image.name}</p>}
           {result?.detection.model === "stage1" && <p className="hint">Демонстрационная модель, обученная на открытых данных.</p>}
@@ -102,7 +112,7 @@ export default function Workspace({ openScene }) {
         </section>
       </form>
       {result && <div className="panel result-panel">
-        <Comparison rows={result.rows} />
+        <Comparison rows={result.rows} focusedClass={focusedClass} onFocus={focusReview} />
         <button className="button primary save" disabled={!!busy} onClick={save}>Сохранить в историю</button>
       </div>}
     </>

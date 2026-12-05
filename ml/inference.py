@@ -38,4 +38,4 @@ def device_name() -> str:
 
     if torch.backends.mps.is_available():
         return "mps"
-    return "0" if torch.cuda.is_available() else "cpu"
+    return "0" if torch.cuda.is_available() and torch.cuda.device_count() > 0 else "cpu"
