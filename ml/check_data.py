@@ -8,8 +8,9 @@ from pathlib import Path
 
 from ml.build_val import overlaps
 from ml.data_dedup import photo_hashes
-from ml.data_manifest import class_counts, label_for, read_rows
+from ml.data_manifest import VAL_SETS, class_counts, label_for, read_rows
 from ml.data_records import CLASS_NAMES, IMAGE_EXTS
+from ml.prepare_finetune import citrus_negative
 
 
 def inspect(data: Path, rows: list[dict]) -> tuple[list[tuple], list[str]]:
@@ -33,7 +34,8 @@ def inspect(data: Path, rows: list[dict]) -> tuple[list[tuple], list[str]]:
     own = [row for row in available if row["source"] == "own"]
     train = [row for row in available if row["subset"] == "train"]
     own_train = [row for row in own if row["subset"] == "train"]
-    val = [row for row in available if row["subset"] != "train"]
+    val = [row for row in available if row["subset"] in VAL_SETS]
+    hard = [row for row in available if row["subset"] == "val_hard"]
     primary = [row for row in val if row["subset"] == "val_oi"]
     counts("Собственная съёмка", own, (200, 40, 60))
     positives = sum(bool(int(row["boxes"])) for row in own)
@@ -44,11 +46,15 @@ def inspect(data: Path, rows: list[dict]) -> tuple[list[tuple], list[str]]:
     ratio = sum(not int(row["boxes"]) for row in val) / len(val) if val else 0
     add("Объединённый val, размер", "150–250", len(val), 150 <= len(val) <= 250)
     add("Объединённый val, доля пустых", "15–25%", f"{ratio:.1%}", 0.15 <= ratio <= 0.25)
-    leaks = overlaps(data, train, val)
+    leaks = overlaps(data, train, val + hard) + overlaps(data, val, hard)
     train_scenes = {row["scene"] for row in own_train}
     val_scenes = {row["scene"] for row in own if row["subset"] != "train"}
     scene_leaks = train_scenes & val_scenes
     add("Пересечения train/val по путям, ID и pHash", "0", len(leaks), not leaks)
+    citrus = sum(citrus_negative(row) for row in train if row["source"] != "own")
+    oranges = sum("orange" in row["classes"].split("+") for row in train)
+    add("Публичные негативы с цитрусами / кадры с orange в train", "≤ 1",
+        f"{citrus}/{oranges}", citrus <= oranges)
     add("Пересечения собственных сцен", "0", len(scene_leaks), not scene_leaks)
     lighting = Counter(row["lighting"] or "не указано" for row in own)
     notes = ["Освещение собственных кадров — " + (", ".join(f"{key}: {value}"
