@@ -49,11 +49,13 @@ def main():
     parser.add_argument("--data-dir", type=Path, default=Path("data"))
     parser.add_argument("--manifest", default="data_manifest.csv")
     parser.add_argument("--report", type=Path, default=Path("docs/finetune/leak_check.csv"))
+    parser.add_argument("--include-extra", action="store_true", help="проверить также val_hard и val_dense")
     parser.add_argument("--filtered-manifest", type=Path, help="Копия манифеста без найденных совпадений в train")
     args = parser.parse_args()
     rows = read_rows(args.data_dir, args.manifest)
     train = [row for row in rows if row["subset"] == "train"]
-    val = [row for row in rows if row["subset"] in VAL_SETS]
+    val_sets = VAL_SETS + ("val_hard", "val_dense") if args.include_extra else VAL_SETS
+    val = [row for row in rows if row["subset"] in val_sets]
     if not train or not val or any(not row["file"].startswith("val_sets/") for row in val):
         raise ValueError("Нужен манифест с непустыми train и итоговым val из data/val_sets")
     if args.filtered_manifest and args.filtered_manifest.resolve() == (
