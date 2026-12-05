@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-05T17:24:38+03:00",
-  "commit": "77fa29fa3016438d878e06c4a4ad0301358c29fe",
+  "date": "2026-12-05T18:23:23+03:00",
+  "commit": "2673f76bfd7dd5382201e1867c2d3e906de61e80",
   "purpose": "organizers",
   "weights": "weights/best.pt",
   "weights_sha256": "2d800c43ea9dee3bbd7fcbf549ae46a82d3468f616887280d390ecd1da23cf74",
