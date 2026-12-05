@@ -36,3 +36,11 @@
 ```powershell
 python -m ml.finetune --data-dir "путь к data" --output "путь к runs" --name D --manifest dense_manifest.csv --weights weights/best.pt --epochs 20 --patience 7 --imgsz 640 --batch 8 --minutes 41 --lr0 0.0004 --workers 2 --replay-limit 2600 --hypothesis "Смешанные снимки и контрастные примеры уменьшат ошибки счёта по четырём классам"
 ```
+
+## Старая разметка яблок и бананов
+
+Отдельно просмотрены 283 кадра из прежнего train `mbkinaci` и `lakshay`. В 152 кадрах видны, например, рамки на рисунках и нарезанных плодах, общие рамки на связках или пропуски отдельных плодов. Исключения применены к отдельному `dense_clean_manifest.csv`. В нём остаются 4 344 кадра тренировочного пула, все 159 кадров внутреннего контроля и все проверочные фото. [Исходные имена и причины](../../data/manifests/legacy_excluded.csv) · [Манифест после проверки](../../data/manifests/dense_clean_manifest.csv)
+
+```powershell
+python -m ml.curate_finetune --data-dir "путь к data" --base-manifest dense_manifest.csv --exclude data/manifests/legacy_excluded.csv --output "путь к data/manifests/dense_clean_manifest.csv"
+```

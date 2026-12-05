@@ -25,11 +25,12 @@ def curated_rows(rows, excluded, control):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", type=Path, required=True)
+    parser.add_argument("--base-manifest", default="retail_manifest.csv")
     parser.add_argument("--exclude", type=Path, default=Path("data/manifests/citrus_excluded.csv"))
     parser.add_argument("--control", type=Path, default=Path("docs/training_log/public_train/control.txt"))
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    rows = read_rows(args.data_dir, "retail_manifest.csv")
+    rows = read_rows(args.data_dir, args.base_manifest)
     control = {line.strip().removeprefix("$REPO/data/") for line in args.control.read_text(encoding="utf-8").splitlines()}
     with args.exclude.open(encoding="utf-8-sig", newline="") as file:
         excluded = {row["file"] for row in csv.DictReader(file)}
