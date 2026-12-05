@@ -8,7 +8,7 @@ from pathlib import Path
 import torch
 import ultralytics
 
-from backend.app.detector import load_model, settings, weights_path
+from backend.app.detector import Settings, load_model, settings, weights_path
 from ml.data_labels import class_names, load_yolo
 from ml.data_manifest import VAL_SETS, label_for, read_rows
 from ml.data_records import CLASS_NAMES
@@ -131,6 +131,8 @@ def main():
     parser.add_argument("--weights", type=Path, default=weights_path())
     parser.add_argument("--dataset-yaml", type=Path, default=Path("docs/training_log/public_train/dataset.yaml"))
     parser.add_argument("--device", default=device_name())
+    parser.add_argument("--conf-work", type=float, help="рабочий порог для повтора исходного аудита")
+    parser.add_argument("--imgsz", type=int, help="размер входа для повтора исходного аудита")
     parser.add_argument("--report", type=Path, default=Path("docs/finetune/baseline.md"))
     args = parser.parse_args()
 
@@ -139,7 +141,10 @@ def main():
         raise ValueError(f"ID классов в весах расходятся с {args.dataset_yaml}: {model.names}")
     with args.weights.open("rb") as file:
         digest = file_digest(file, "sha256").hexdigest()
-    cfg = settings()
+    current = settings()
+    cfg = Settings(conf_low=current.conf_low,
+                   conf_work=args.conf_work if args.conf_work is not None else current.conf_work,
+                   imgsz=args.imgsz if args.imgsz is not None else current.imgsz)
     rows = [row for row in read_rows(args.data_dir) if row["subset"] in VAL_SETS]
     if not rows or any(not row["file"].startswith("val_sets/") for row in rows):
         raise ValueError("Для проверки нужен манифест с итоговым val из data/val_sets")

@@ -36,8 +36,8 @@ def summarize(frames: list[Observation], confidence: float) -> dict:
     for batch in grid:
         values = [average_precision(total, hits) for total, hits in batch]
         averages.append(mean([value for value in values if value is not None]))
-    lemons = [frame for frame in frames if any(kind in frame.negative_kind
-                                              for kind in ("lemon", "mandarin", "clementine", "lime"))]
+    lemons = [frame for frame in frames if all(cls != 3 for cls, _ in frame.truth)
+              and any(kind in frame.negative_kind for kind in ("lemon", "mandarin", "clementine", "lime"))]
     false_oranges = sum(any(cls == 3 and score >= confidence for cls, score, _ in frame.predicted)
                         for frame in lemons)
     errors = count_errors(frames, confidence)
