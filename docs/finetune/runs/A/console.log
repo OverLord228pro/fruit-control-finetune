@@ -1,0 +1,7 @@
+
+Downloading https://ultralytics.com/assets/Arial.ttf to 'C:\Users\pchel\AppData\Local\Temp\atomai-finetune-ultralytics\Ultralytics\Arial.ttf': 93% ━━━━━━━━━━━─ 704.0/755.1KB 6.9MB/s 0.1s<0.0s
+Downloading https://ultralytics.com/assets/Arial.ttf to 'C:\Users\pchel\AppData\Local\Temp\atomai-finetune-ultralytics\Ultralytics\Arial.ttf': 100% ━━━━━━━━━━━━ 755.1KB 7.3MB/s 0.1s
+
+val: Caching images (0.1GB RAM): 81% ━━━━━━━━━╸── 130/159 371.9it/s 0.1s<0.1s
+val: Caching images (0.2GB RAM): 100% ━━━━━━━━━━━━ 159/159 1.3Kit/s 0.1s
+Лучший чекпойнт: C:\Users\pchel\AppData\Local\Temp\fruit-control-runs\A\yolo\weights\best.pt
