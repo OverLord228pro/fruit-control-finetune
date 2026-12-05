@@ -18,29 +18,39 @@ function reviewText({ expected, found, uncertain }) {
 
 export default function Comparison({ rows, focusedClass, onFocus }) {
   const focused = rows.find((row) => row.class_name === focusedClass);
+  const hasDifference = rows.some((row) => row.found !== row.expected);
   return (
     <section className="comparison" aria-label="Сверка с накладной">
       <h2>Сверка с накладной</h2>
+      <p className={`comparison-status ${hasDifference ? "review" : "ok"}`}>
+        {hasDifference ? "Есть расхождения" : "Сходится с накладной"}
+      </p>
       <div className="table-scroll">
         <table>
-          <thead><tr><th>Фрукт</th><th>Ожидалось</th><th>Найдено</th><th>Статус</th></tr></thead>
-          <tbody>{rows.map((row) => (
-            <tr key={row.class_name}>
-              <th scope="row">{FRUITS[row.class_name]}</th>
-              <td>{row.expected}</td><td>{row.found}</td>
-              <td>
-                <span className={row.status === "совпадает" ? "ok" : "review"}>{row.status}</span>
-                {onFocus && row.uncertain > 0 && (
-                  <button type="button" className="review-link"
-                    aria-label={`Спорные рамки для класса «${FRUITS[row.class_name]}»`}
-                    aria-controls="review-photo" aria-pressed={focusedClass === row.class_name}
-                    onClick={() => onFocus(row.class_name)}>
-                    {focusedClass === row.class_name ? "Показать все рамки" : `Спорные рамки (${row.uncertain})`}
-                  </button>
-                )}
-              </td>
-            </tr>
-          ))}</tbody>
+          <thead><tr><th scope="col">Фрукт</th><th scope="col" title="По накладной">По накл.</th><th scope="col">На фото</th><th scope="col">Разница</th></tr></thead>
+          <tbody>{rows.map((row) => {
+            const delta = row.found - row.expected;
+            return (
+              <tr key={row.class_name}>
+                <th scope="row">{FRUITS[row.class_name]}
+                  {onFocus && row.uncertain > 0 && (
+                    <button type="button" className="review-link"
+                      aria-label={`Спорные рамки для класса «${FRUITS[row.class_name]}»`}
+                      aria-controls="review-photo" aria-pressed={focusedClass === row.class_name}
+                      onClick={() => onFocus(row.class_name)}>
+                      {focusedClass === row.class_name ? "Показать все рамки" : `Спорные рамки (${row.uncertain})`}
+                    </button>
+                  )}
+                </th>
+                <td>{row.expected}</td><td>{row.found}</td>
+                <td>
+                  <span title={row.status} className={`difference ${delta ? "review" : ""}`}>
+                    {delta ? `${delta > 0 ? "+" : "−"}${Math.abs(delta)}` : "0"}
+                  </span>
+                </td>
+              </tr>
+            );
+          })}</tbody>
         </table>
       </div>
       {focused && <p className="hint" role="status">{reviewText(focused)}</p>}

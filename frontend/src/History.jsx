@@ -1,6 +1,7 @@
 // Загружает историю и показывает сохранённую сцену с рамками.
 // Экспортирует выбранные сцены или всю историю в CSV и JSON.
 import { useEffect, useState } from "react";
+import BatchPassport from "./BatchPassport";
 import Comparison from "./Comparison";
 import Photo from "./Photo";
 import { request } from "./api";
@@ -11,7 +12,7 @@ function exportUrl(format, selected) {
   return `/api/export?format=${format}${ids}`;
 }
 
-export function History({ openScene }) {
+export function History({ openScene, newReceipt }) {
   const [records, setRecords] = useState(null);
   const [selected, setSelected] = useState([]);
   const [error, setError] = useState("");
@@ -28,14 +29,20 @@ export function History({ openScene }) {
 
   return (
     <>
-      <header className="page-title"><h1>История приёмок</h1></header>
+      <header className="page-title journal-title"><h1>Журнал поставок</h1>
+        <button type="button" className="button primary" onClick={newReceipt}>Новая приёмка</button>
+      </header>
       <section className="panel">
         {error ? <p className="hint error" role="alert">{error}</p>
           : records === null ? <p role="status">Загружаем историю…</p>
-            : records.length === 0 ? <p>Пока нет сохранённых сцен.</p>
+            : records.length === 0 ? <div className="empty-history">
+                <h2>Пока нет приёмок</h2>
+                <p>Сохранённые фото и результаты сверки будут здесь.</p>
+                <button type="button" className="button secondary" onClick={newReceipt}>Начать приёмку</button>
+              </div>
               : <>
                 <div className="panel-heading">
-                  <p>{selected.length ? `Выбрано: ${selected.length}` : `Сцен: ${records.length}`}</p>
+                  <p>{selected.length ? `Выбрано ${selected.length}` : `Приёмок ${records.length}`}</p>
                   <div className="actions">
                     <a className="button secondary" href={exportUrl("csv", selected)}>Скачать CSV</a>
                     <a className="button secondary" href={exportUrl("json", selected)}>Скачать JSON</a>
@@ -81,13 +88,16 @@ export function Scene({ id, back }) {
                 <Photo url={scene.image_url} detection={scene.detection} />
                 {scene.note && <p className="note">{scene.note}</p>}
               </section>
-              <section className="panel">
-                <Comparison rows={scene.comparison} />
-                <div className="actions">
-                  <a className="button secondary" href={exportUrl("csv", [id])}>CSV</a>
-                  <a className="button secondary" href={exportUrl("json", [id])}>JSON</a>
-                </div>
-              </section>
+              <div className="work-controls">
+                <section className="panel">
+                  <Comparison rows={scene.comparison} />
+                  <div className="actions">
+                    <a className="button secondary" href={exportUrl("csv", [id])}>Скачать CSV</a>
+                    <a className="button secondary" href={exportUrl("json", [id])}>Скачать JSON</a>
+                  </div>
+                </section>
+                <BatchPassport counts={scene.detection.counts} />
+              </div>
             </div>
           </>}
     </>

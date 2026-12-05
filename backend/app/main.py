@@ -16,7 +16,7 @@ from backend.app.parser import parse_invoice
 from backend.app.photo import read_photo
 from backend.app.schemas import Comparison, Counts, Detection, Scene, SceneSummary
 
-app = FastAPI(title="Фруктовый контроль")
+app = FastAPI(title="ФруктоАтом")
 
 
 class Invoice(BaseModel):

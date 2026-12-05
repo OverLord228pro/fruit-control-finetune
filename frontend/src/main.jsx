@@ -20,18 +20,20 @@ function App() {
     <>
       <header className="appbar">
         <div className="appbar-inner">
-          <span className="brand"><span className="fruit-mark" aria-hidden="true" />Фруктовый контроль</span>
+          <span className="brand"><span className="fruit-mark" aria-hidden="true" />
+            <span><strong>ФруктоАтом</strong><small>AtomHackAI · НИЯУ МИФИ</small></span>
+          </span>
           <nav aria-label="Разделы">
             <button type="button" aria-current={view === "new" ? "page" : undefined}
               onClick={() => setView("new")}>Приёмка</button>
             <button type="button" aria-current={view !== "new" ? "page" : undefined}
-              onClick={() => setView("history")}>История</button>
+              onClick={() => setView("history")}>Журнал поставок</button>
           </nav>
         </div>
       </header>
       <main>
         {view === "new" && <Workspace openScene={openScene} />}
-        {view === "history" && <History openScene={openScene} />}
+        {view === "history" && <History openScene={openScene} newReceipt={() => setView("new")} />}
         {view === "scene" && <Scene key={scene} id={scene} back={() => setView("history")} />}
       </main>
     </>

@@ -2,7 +2,7 @@
 // Пропорциональное позиционирование сохраняется при изменении ширины окна.
 import { SINGULAR } from "./fruit";
 
-export default function Photo({ url, detection, focusedClass }) {
+export default function Photo({ url, detection, focusedClass, showLabels = true }) {
   return (
     <figure className="photo">
       <img src={url} alt="Фото поставки фруктов" />
@@ -17,7 +17,7 @@ export default function Photo({ url, detection, focusedClass }) {
             style={{ left: percent(x1, detection.width), top: percent(y1, detection.height),
               width: percent(x2 - x1, detection.width), height: percent(y2 - y1, detection.height) }}
             aria-label={uncertain ? `Сомнительная рамка: ${caption}` : caption}>
-            <span className="box-label" title={caption}>{caption}</span>
+            {showLabels && <span className="box-label" title={caption}>{caption}</span>}
           </span>
         );
       })}

@@ -1,62 +1,68 @@
-/* Задаёт базовую типографику, поля и кнопки.
-   Цвета статусов сохраняют читаемость на светлом фоне. */
+/* Типографика, элементы формы и состояния. */
 :root {
-  font: 16px/1.5 system-ui, sans-serif;
-  color: #242d23;
-  background: #f7f5ea;
-  --primary: #24533a;
-  --border: #e4e6d5;
-  --muted: #596455;
+  font: 16px/1.5 "Segoe UI", system-ui, sans-serif;
+  color: #172235;
+  background: #f3f5f8;
+  --surface: #fff;
+  --primary: #2058be;
+  --primary-dark: #184799;
+  --muted: #546478;
+  --border: #dce3ed;
+  --tint: #eaf1ff;
+  --radius: 14px;
 }
 * { box-sizing: border-box; }
-body { margin: 0; }
-h1, h2, p, figure { margin: 0; }
-h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.12; letter-spacing: -.05em; }
-h2 { font-size: 1.15rem; line-height: 1.25; }
+body, h1, h2, p, figure { margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 2.85rem); line-height: 1.08; letter-spacing: -.05em; }
+h2 { font-size: 1.15rem; line-height: 1.27; letter-spacing: -.02em; }
 button, textarea, input { font: inherit; }
 button { cursor: pointer; }
-:focus-visible { outline: 3px solid #495fb8; outline-offset: 3px; }
+:focus-visible { outline: 3px solid #326bd3; outline-offset: 3px; }
 .button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid transparent;
-  border-radius: .65rem;
-  padding: .6rem .9rem;
   min-height: 42px;
+  padding: .55rem .9rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: .9rem;
   font-weight: 650;
   text-decoration: none;
   cursor: pointer;
 }
-.primary { background: var(--primary); color: #fff; box-shadow: 0 3px 0 #173522; }
-.primary:hover { background: #174433; }
-.secondary { background: #f5f6ed; color: var(--primary); border-color: var(--border); }
-.button, nav button { transition: background-color .18s ease, box-shadow .18s ease, transform .18s ease; }
-.button:not(:disabled):active { transform: translateY(2px); box-shadow: none; }
-.secondary:hover { background: #e6eee2; }
+.primary { background: var(--primary); color: #fff; }
+.primary:hover { background: var(--primary-dark); }
+.secondary { background: var(--surface); color: var(--primary-dark); border-color: var(--border); }
+.secondary:hover { background: var(--tint); border-color: #b6c8ed; }
 button:disabled, .upload:has(input:disabled) { opacity: .58; cursor: default; }
-.field { display: grid; gap: .3rem; font-size: .9rem; font-weight: 650; }
+.button, .text-button, nav button { transition: background-color .16s ease, border-color .16s ease; }
+.field { display: grid; gap: .38rem; font-size: .875rem; font-weight: 650; }
 textarea, input[type="number"] {
   width: 100%;
-  border: 1px solid #c9d6cb;
-  border-radius: .6rem;
-  padding: .65rem;
-  background: #fbfcfa;
+  border: 1px solid #cbd6e4;
+  border-radius: 8px;
+  padding: .65rem .75rem;
+  background: #fbfcfe;
   color: inherit;
   font-weight: 400;
 }
+textarea::placeholder { color: #607087; }
 textarea { resize: vertical; }
-.segment { display: inline-flex; gap: .15rem; background: #eef2ea; padding: .25rem; border-radius: .65rem; margin: .7rem 0 1rem; }
+.segment { display: inline-flex; gap: .2rem; background: #f0f3f8; padding: .22rem; border-radius: 8px; margin: .7rem 0 1rem; }
 .segment button {
   border: 1px solid transparent;
-  border-radius: .45rem;
+  border-radius: 6px;
   color: var(--muted);
   background: transparent;
-  padding: .35rem .7rem;
+  font-size: .9rem;
+  padding: .32rem .7rem;
 }
-.segment button[aria-pressed="true"] { background: #fff; color: var(--primary); border-color: var(--border); font-weight: 650; }
-.hint { color: var(--muted); font-size: .9rem; }
-.warning { margin-top: .8rem; background: #fff2cc; color: #563a00; padding: .65rem .8rem; border-radius: .5rem; }
-.error { color: #9c2528; }
-.ok { color: var(--primary); }
-.review { color: #774d00; }
+.segment button[aria-pressed="true"] { background: #fff; color: var(--primary-dark); border-color: var(--border); font-weight: 650; }
+.hint { color: var(--muted); font-size: .875rem; }
+.warning { margin-top: .8rem; background: #fff3d4; color: #5b3e00; padding: .65rem .75rem; border-radius: 8px; }
+.error { color: #a22625; }
+.ok { color: #20613b; }
+.review { color: #784300; }
+.text-button { border: 0; background: transparent; padding: .3rem 0; color: var(--primary-dark); font-size: .85rem; font-weight: 650; }
+.text-button:hover { text-decoration: underline; }
