@@ -104,6 +104,6 @@ mAP50 и mAP50:95 характеризуют качество рамок. Macro 
 
 ## Участники и источники
 
-Проект двух студентов. Для защиты подготовлены [семь слайдов](docs/fructoatom.pptx), [сценарий на пять минут](docs/DEMO.md) и [вопросы комиссии](docs/DEFENSE.md). В работе использовался Codex.
+Проект двух студентов. Для защиты подготовлены [семь слайдов](docs/fructoatom.pptx), [сценарий на пять минут](docs/DEMO.md) и [вопросы комиссии](docs/DEFENSE.md). В работе использовался ИИ-помощник.
 
 Фото апельсинов для сверки — sonictk, а исходное фото с яблоками в `docs/assets/demo.jpg` — Laura Bittner. Оба доступны по CC BY 2.0 по метаданным Open Images. На скриншотах поверх фото добавлены рамки модели. [Апельсины](https://www.flickr.com/photos/sonictk/397397454) · [Исходное фото с яблоками](https://www.flickr.com/photos/wolfsavard/5391427542/) · [Лицензия](https://creativecommons.org/licenses/by/2.0/)
