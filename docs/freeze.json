@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-05T07:10:37+03:00",
-  "commit": "de7a79fff3b58ab6a4e41f509aefde9c38dd6ddb",
-  "purpose": "public_demo",
+  "date": "2026-12-05T17:24:38+03:00",
+  "commit": "77fa29fa3016438d878e06c4a4ad0301358c29fe",
+  "purpose": "organizers",
   "weights": "weights/best.pt",
   "weights_sha256": "2d800c43ea9dee3bbd7fcbf549ae46a82d3468f616887280d390ecd1da23cf74",
   "config_path": "backend/app/config.json",
@@ -22,5 +22,10 @@
     "ultralytics": "8.4.227",
     "Pillow": "13.0.0",
     "fastapi": "0.165.1"
+  },
+  "validation": {
+    "source": "public",
+    "images": 202,
+    "manifest": "release_manifest.csv"
   }
 }
