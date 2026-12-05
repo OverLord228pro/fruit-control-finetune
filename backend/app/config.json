@@ -1,5 +1,5 @@
 {
   "conf_low": 0.1,
   "conf_work": 0.3,
-  "imgsz": 416
+  "imgsz": 640
 }

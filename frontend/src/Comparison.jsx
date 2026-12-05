@@ -8,7 +8,7 @@ function reviewText({ expected, found, uncertain }) {
     return `Даже со всеми спорными рамками до накладной не хватает ${missing - uncertain}. Проверьте этот фрукт в поставке или переснимите фото.`;
   }
   if (missing > 0) {
-    return `Уверенных рамок ${found}. Для совпадения с накладной нужно подтвердить ${missing} из ${uncertain} спорных.`;
+    return `В рабочем счёте ${found}. Для сверки выделенных рамок нужно подтвердить ${missing} из ${uncertain}.`;
   }
   if (missing === 0) {
     return `Уверенный счёт уже совпадает. Дополнительные ${uncertain} спорных рамок могут оказаться излишком.`;
@@ -45,7 +45,7 @@ export default function Comparison({ rows, focusedClass, onFocus }) {
       </div>
       {focused && <p className="hint" role="status">{reviewText(focused)}</p>}
       {!focused && rows.some((row) => row.uncertain > 0) && (
-        <p className="hint warning">Есть сомнительные рамки — переснимите фото. Жёлтые рамки не вошли в счёт.</p>
+        <p className="hint warning">Жёлтые рамки не вошли в счёт. Откройте спорные рамки нужного фрукта.</p>
       )}
     </section>
   );
