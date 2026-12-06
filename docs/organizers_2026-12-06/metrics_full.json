@@ -1,0 +1,94 @@
+{
+  "images": 367,
+  "empty_images": 0,
+  "by_class": {
+    "apple": {
+      "boxes": 159,
+      "tp": 144,
+      "fp": 25,
+      "fn": 15,
+      "precision": 0.8520710059171598,
+      "recall": 0.9056603773584906,
+      "f1": 0.8780487804878049
+    },
+    "banana": {
+      "boxes": 171,
+      "tp": 163,
+      "fp": 13,
+      "fn": 8,
+      "precision": 0.9261363636363636,
+      "recall": 0.9532163742690059,
+      "f1": 0.9394812680115273
+    },
+    "pear": {
+      "boxes": 168,
+      "tp": 136,
+      "fp": 35,
+      "fn": 32,
+      "precision": 0.7953216374269005,
+      "recall": 0.8095238095238095,
+      "f1": 0.8023598820058997
+    },
+    "orange": {
+      "boxes": 128,
+      "tp": 78,
+      "fp": 4,
+      "fn": 50,
+      "precision": 0.9512195121951219,
+      "recall": 0.609375,
+      "f1": 0.7428571428571428
+    }
+  },
+  "macro_f1": 0.8406867683405936,
+  "map50": 0.8621872701180398,
+  "map50_95": 0.6873763435295839,
+  "count_mae": 0.0994550408719346,
+  "exact_counts": 276,
+  "exact_count_fraction": 0.7520435967302452,
+  "conf_work": 0.3,
+  "imgsz": 640,
+  "iou": 0.5,
+  "freeze": {
+    "date": "2026-12-05T18:23:23+03:00",
+    "commit": "2673f76bfd7dd5382201e1867c2d3e906de61e80",
+    "purpose": "organizers",
+    "weights": "weights/best.pt",
+    "weights_sha256": "2d800c43ea9dee3bbd7fcbf549ae46a82d3468f616887280d390ecd1da23cf74",
+    "config_path": "backend/app/config.json",
+    "config": {
+      "conf_low": 0.1,
+      "conf_work": 0.3,
+      "imgsz": 640
+    },
+    "classes": [
+      "apple",
+      "banana",
+      "pear",
+      "orange"
+    ],
+    "versions": {
+      "torch": "2.9.1+cu128",
+      "torchvision": "0.24.1+cu128",
+      "ultralytics": "8.4.227",
+      "Pillow": "13.0.0",
+      "fastapi": "0.165.1"
+    },
+    "validation": {
+      "source": "public",
+      "images": 202,
+      "manifest": "release_manifest.csv"
+    }
+  },
+  "hardware": {
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "device": "mps",
+    "cpu": "Apple M4",
+    "gpu": "Apple M4",
+    "ram_gib": 16.0
+  },
+  "demo": false,
+  "label_format": "COCO",
+  "mean_ms": 62.3234032624089,
+  "macro_precision": 0.8811871297938865,
+  "macro_recall": 0.8194438902878265
+}
